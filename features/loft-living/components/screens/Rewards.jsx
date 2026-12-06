@@ -19,7 +19,7 @@ import {
   spentPoints,
   currentTier,
   nextTier,
-} from "../constants";
+} from "../../models/constants";
 
 const BENEFIT_ICONS = {
   tool: FiTool,

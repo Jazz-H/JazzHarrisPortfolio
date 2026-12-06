@@ -10,6 +10,11 @@
 
 Layout: By-Feature (the Next.js `pages/` stay where Next wants them)
 
+- `features/portfolio/`: the one-page site (Work, About and Contact, all still in `components/Portfolio.jsx`).
+- `features/loft-living/`: the LOFT Living prototype (`components/`, `models/`).
+- `shared/`: `components/` and `hooks/` used by more than one page (today only `pages/404.js`).
+- `pages/`, `styles/`, `public/`: Next.js's own folders.
+
 ## Agent skills
 
 ### Issue tracker

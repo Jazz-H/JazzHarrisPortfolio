@@ -20,7 +20,7 @@ import {
   PrimaryButton,
   SectionLabel,
 } from "../primitives";
-import { MORE_SECTIONS } from "../constants";
+import { MORE_SECTIONS } from "../../models/constants";
 
 const ICONS = {
   settings: FiSettings,

@@ -2,9 +2,12 @@ import { useEffect } from "react";
 import Head from "next/head";
 import dynamic from "next/dynamic";
 
-const LoftLivingApp = dynamic(() => import("../../components/LoftLivingApp"), {
-  ssr: false,
-});
+const LoftLivingApp = dynamic(
+  () => import("../../features/loft-living/components/LoftLivingApp"),
+  {
+    ssr: false,
+  },
+);
 
 // iOS Safari ignores manifest.json's background_color for the PWA launch
 // splash — it only honors apple-touch-startup-image links, one per exact

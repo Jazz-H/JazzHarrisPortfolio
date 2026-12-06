@@ -13,7 +13,7 @@ import {
   PrimaryButton,
   StatusChip,
 } from "../primitives";
-import { CATEGORIES } from "../constants";
+import { CATEGORIES } from "../../models/constants";
 
 const STAGES = ["Submitted", "In progress", "Resolved"];
 

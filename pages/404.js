@@ -1,9 +1,9 @@
 import Head from "next/head";
 import Link from "next/link";
 import { FiArrowLeft, FiSearch } from "react-icons/fi";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
-import { useTheme } from "../lib/useTheme";
+import Navbar from "../shared/components/Navbar";
+import Footer from "../shared/components/Footer";
+import { useTheme } from "../shared/hooks/useTheme";
 
 export default function NotFound() {
   const { theme, toggleTheme } = useTheme();

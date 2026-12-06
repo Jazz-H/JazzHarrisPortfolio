@@ -1,5 +1,5 @@
 import Head from "next/head";
-import Portfolio from "../components/Portfolio";
+import Portfolio from "../features/portfolio/components/Portfolio";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://jazzharris.com";
 

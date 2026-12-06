@@ -27,7 +27,7 @@ import {
   fmt,
   methodPhrase,
   methodLabel,
-} from "../constants";
+} from "../../models/constants";
 
 const METHOD_ICONS = {
   bank: FiBriefcase,

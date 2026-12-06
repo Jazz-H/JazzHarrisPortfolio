@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
-import { LoadingScreen, TabBar } from "./loft-living/primitives";
-import SignInScreen from "./loft-living/screens/SignIn";
-import HomeScreen from "./loft-living/screens/Home";
-import PayScreen from "./loft-living/screens/Pay";
-import MaintenanceScreen from "./loft-living/screens/Maintenance";
-import RewardsScreen from "./loft-living/screens/Rewards";
+import { LoadingScreen, TabBar } from "./primitives";
+import SignInScreen from "./screens/SignIn";
+import HomeScreen from "./screens/Home";
+import PayScreen from "./screens/Pay";
+import MaintenanceScreen from "./screens/Maintenance";
+import RewardsScreen from "./screens/Rewards";
 import MoreScreen, {
   DetailScreen,
   PropertyInfoScreen,
   AccountSettingsScreen,
-} from "./loft-living/screens/More";
+} from "./screens/More";
 import {
   AUTH_KEY,
   THEME_KEY,
@@ -19,7 +19,7 @@ import {
   SEED_HISTORY,
   DETAIL_CONTENT,
   methodPhrase,
-} from "./loft-living/constants";
+} from "../models/constants";
 
 export default function LoftLivingApp() {
   const [loading, setLoading] = useState(true);

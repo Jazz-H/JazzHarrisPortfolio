@@ -11,7 +11,12 @@ import {
   FiSunset,
   FiTool,
 } from "react-icons/fi";
-import { fmt, methodPhrase, DETAIL_CONTENT, ANNOUNCEMENTS } from "../constants";
+import {
+  fmt,
+  methodPhrase,
+  DETAIL_CONTENT,
+  ANNOUNCEMENTS,
+} from "../../models/constants";
 
 const STRIP_LINKS = [
   { key: "events", l: "Events", Icon: FiCalendar },

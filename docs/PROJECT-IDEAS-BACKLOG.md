@@ -48,7 +48,7 @@ conversation this came from). See **`LOFT-LIVING-PLAN.md`** and
 - **Subject:** LOFT Living resident app (1.94★ across 5,200+ ratings) — a
   real, poorly-reviewed product with public complaints to mine. Unaffiliated
   concept.
-- **Built with:** React (`components/LoftLivingApp.jsx`), not Figma — no
+- **Built with:** React (`features/loft-living/components/LoftLivingApp.jsx`), not Figma — no
   Figma access was available in the sessions that built this, so a working
   PWA was built instead of a Figma prototype. Case-study copy and tags
   (React, PWA) reflect that; "Visit live" and "View code" links are real.
@@ -57,7 +57,7 @@ conversation this came from). See **`LOFT-LIVING-PLAN.md`** and
   lack and which pairs with the analyst + software-engineer background.
 
 **Restoring Craft Beverage** (item 1 above): re-add the object to `PROJECTS` in
-`components/Portfolio.jsx` (the fields above map directly), re-add the title
+`features/portfolio/components/Portfolio.jsx` (the fields above map directly), re-add the title
 to `WORK_ORDER`, point `image`/`images` at the new real Figma exports, and
 drop `status: "Coming soon"` once it's finished.
 

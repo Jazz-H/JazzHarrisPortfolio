@@ -248,7 +248,7 @@ const PROJECTS = [
     kind: "UI/UX",
     title: "LOFT Living — UX Redesign",
     live: "/loft-living",
-    code: "https://github.com/Jazz-H/JazzHarrisPortfolio/blob/master/components/LoftLivingApp.jsx",
+    code: "https://github.com/Jazz-H/JazzHarrisPortfolio/blob/master/features/loft-living/components/LoftLivingApp.jsx",
     body: "A self-initiated, unaffiliated redesign of LOFT Living, a property-management resident app at 1.94 stars across 5,200+ ratings. I clustered the public complaints into six themes, benchmarked LOFT against higher-rated peers, traced the failures to likely architectural root causes, and sized the business impact — then rebuilt the sign-in, rent-payment, and maintenance flows as a working, installable PWA prototype.",
     tags: ["UX Research", "UI Design", "React", "PWA"],
     image: "/assets/UxCover.png",
