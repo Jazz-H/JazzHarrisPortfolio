@@ -204,7 +204,11 @@ const PROJECTS = [
     diagram: "agent",
     image: "/assets/AgentCover.png",
     tall: true,
-    images: ["/assets/AgentCover.png", "/assets/AgentTeams.png", "/assets/AgentBoard.png"],
+    images: [
+      "/assets/AgentCover.png",
+      "/assets/AgentTeams.png",
+      "/assets/AgentBoard.png",
+    ],
     tags: ["Copilot Studio", "Azure DevOps", "Microsoft Teams"],
     body: "A Copilot Studio agent wired to my team's Azure DevOps board. From a plain-language ask in Microsoft Teams it creates and updates epics, features, and user stories, pulls board status and summaries, and drafts requirements, meeting notes, and communications — turning repetitive BA upkeep into a single request. Built and used on the job; shown without internal data for confidentiality.",
     company: "Coca-Cola Consolidated",
@@ -276,7 +280,13 @@ const PROJECTS = [
 // dashboards"), leading with the strongest disciplines and ending with the
 // concept-heavy design work. Categories with no projects are hidden (e.g.
 // "Apps" reappears automatically once an Apps project is added).
-const CAT_ORDER = ["Websites", "Apps", "Agents", "Power Apps & Data", "Branding & Design"];
+const CAT_ORDER = [
+  "Websites",
+  "Apps",
+  "Agents",
+  "Power Apps & Data",
+  "Branding & Design",
+];
 // "All" (reset) first, then the featured cross-cutting "AI" lens, then the
 // categories in narrative order.
 const FILTERS = [
@@ -305,15 +315,26 @@ const WORK_ORDER = [
 ];
 const ORDERED_PROJECTS = [...PROJECTS].sort(
   (a, b) =>
-    (WORK_ORDER.indexOf(a.title) + 1 || Infinity) - (WORK_ORDER.indexOf(b.title) + 1 || Infinity),
+    (WORK_ORDER.indexOf(a.title) + 1 || Infinity) -
+    (WORK_ORDER.indexOf(b.title) + 1 || Infinity),
 );
 const TECH_GROUPS = [
-  { label: "Languages", Icon: FiCode, items: ["JavaScript", "TypeScript", "Python", "SQL"] },
+  {
+    label: "Languages",
+    Icon: FiCode,
+    items: ["JavaScript", "TypeScript", "Python", "SQL"],
+  },
   { label: "Frameworks & UI", Icon: FiLayers, items: ["React", "Next.js"] },
   {
     label: "AI & LLM",
     Icon: FiCpu,
-    items: ["Claude", "Claude API", "Copilot Studio", "ChatGPT", "GitHub Copilot"],
+    items: [
+      "Claude",
+      "Claude API",
+      "Copilot Studio",
+      "ChatGPT",
+      "GitHub Copilot",
+    ],
   },
 ];
 const SERVICES = [
@@ -342,10 +363,18 @@ const EMAIL = "mauraharris948@gmail.com";
 const GMAIL_COMPOSE = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}`;
 const SOCIALS = [
   { Icon: FiGithub, label: "GitHub", href: "https://github.com/Jazz-H" },
-  { Icon: FiLinkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/maurajharris/" },
+  {
+    Icon: FiLinkedin,
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/maurajharris/",
+  },
   { Icon: FiMail, label: "Email", href: GMAIL_COMPOSE },
   { Icon: FiFileText, label: "Résumé", href: "/Jazz-Harris-Resume.pdf" },
-  { Icon: FiGlobe, label: "Jazz Harris Studio", href: "https://jazzharrisstudio.com" },
+  {
+    Icon: FiGlobe,
+    label: "Jazz Harris Studio",
+    href: "https://jazzharrisstudio.com",
+  },
 ];
 const CAT_GRADIENT = {
   Websites: "linear-gradient(135deg, #4a9bf0 0%, #1a4e8f 100%)",
@@ -360,17 +389,35 @@ const METRICS = {
   "DSD Support Operations Dashboard": [
     { value: "~95% fewer", label: "Tier 2 escalations: 5+/day to 2-3/week" },
     { value: "On-call ended", label: "After-hours absorbed by Tier 1 (SCT)" },
-    { value: "73% KB deflection", label: "New articles let first-line self-serve" },
+    {
+      value: "73% KB deflection",
+      label: "New articles let first-line self-serve",
+    },
   ],
   "Activity & Objective Dashboard": [
-    { value: "Live progress", label: "Objective tracking that updates as work is logged" },
-    { value: "End-to-end", label: "SharePoint form to Power BI, modeled and built solo" },
-    { value: "Objective-aligned", label: "Every activity maps to a 2026 objective" },
+    {
+      value: "Live progress",
+      label: "Objective tracking that updates as work is logged",
+    },
+    {
+      value: "End-to-end",
+      label: "SharePoint form to Power BI, modeled and built solo",
+    },
+    {
+      value: "Objective-aligned",
+      label: "Every activity maps to a 2026 objective",
+    },
   ],
   "Inventory Shrink Reduction Form": [
-    { value: "Day one", label: "Launched with a ready identity, pushed to all field devices" },
+    {
+      value: "Day one",
+      label: "Launched with a ready identity, pushed to all field devices",
+    },
     { value: "5 densities", label: "Production app icon set, 48 to 192 px" },
-    { value: "Email to app", label: "A manual template reimagined as a branded mobile form" },
+    {
+      value: "Email to app",
+      label: "A manual template reimagined as a branded mobile form",
+    },
   ],
   "Alamance Community Foundation": [
     { value: "$27M+", label: "Assets the foundation stewards" },
@@ -380,28 +427,56 @@ const METRICS = {
   "Electric Supplies Online": [
     { value: "Live store", label: "Real, operating e-commerce business" },
     { value: "Deep catalog", label: "Lighting, breakers, transformers & more" },
-    { value: "Owned in-house", label: "Designer and developer of the storefront" },
+    {
+      value: "Owned in-house",
+      label: "Designer and developer of the storefront",
+    },
   ],
   "Chat App": [
-    { value: "Real-time", label: "Messages, reactions & typing sync instantly" },
-    { value: "Channels + DMs", label: "Public rooms and private conversations" },
-    { value: "Type-safe & tested", label: "TS strict, CI-gated tests, auto-deploy" },
+    {
+      value: "Real-time",
+      label: "Messages, reactions & typing sync instantly",
+    },
+    {
+      value: "Channels + DMs",
+      label: "Public rooms and private conversations",
+    },
+    {
+      value: "Type-safe & tested",
+      label: "TS strict, CI-gated tests, auto-deploy",
+    },
   ],
   Clearcast: [
-    { value: "AI recommendations", label: "Claude verdicts, validated at runtime with Zod" },
-    { value: "Built for correctness", label: "TS strict, 38 unit tests, Playwright, CI/CD" },
-    { value: "Adaptive & offline", label: "8 live sky themes, installable PWA, smart units" },
+    {
+      value: "AI recommendations",
+      label: "Claude verdicts, validated at runtime with Zod",
+    },
+    {
+      value: "Built for correctness",
+      label: "TS strict, 38 unit tests, Playwright, CI/CD",
+    },
+    {
+      value: "Adaptive & offline",
+      label: "8 live sky themes, installable PWA, smart units",
+    },
   ],
 };
 // Headline KPI band shown in the about section — career-level highlights spanning
 // the full journey (Encompass, Canidium, Central Piedmont, Coca-Cola + freelance),
 // drawn from the résumé and portfolio, not just the work grid.
 const IMPACT = [
-  { value: "5+ yrs", label: "Across software engineering & business analysis roles" },
-  { value: "20+", label: "Projects delivered, from enterprise platforms to freelance builds" },
+  {
+    value: "5+ yrs",
+    label: "Across software engineering & business analysis roles",
+  },
+  {
+    value: "20+",
+    label: "Projects delivered, from enterprise platforms to freelance builds",
+  },
   {
     value: "$27M+",
-    label: "In assets at a foundation whose site I built — ~$1.9M granted yearly to 30+ nonprofits",
+    label:
+      "In assets at a foundation whose site I built — ~$1.9M granted yearly to 30+ nonprofits",
   },
   {
     value: "~95%",
@@ -426,7 +501,8 @@ export default function Portfolio() {
     const r = rootRef.current;
     if (!r) return;
     const reduce =
-      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduce) r.classList.add("motion-on");
   }, []);
 
@@ -479,10 +555,18 @@ export default function Portfolio() {
         <main className="dp-stage">
           <div className="dp-stagewrap" key={view + ":" + (selected || "")}>
             {view === "work" && !selected && (
-              <WorkList onOpen={setSelected} filter={filter} setFilter={setFilter} />
+              <WorkList
+                onOpen={setSelected}
+                filter={filter}
+                setFilter={setFilter}
+              />
             )}
             {view === "work" && selected && (
-              <Detail p={project} onBack={() => setSelected(null)} filter={filter} />
+              <Detail
+                p={project}
+                onBack={() => setSelected(null)}
+                filter={filter}
+              />
             )}
             {view === "about" && <About go={go} />}
             {view === "contact" && <Contact />}
@@ -490,7 +574,11 @@ export default function Portfolio() {
         </main>
       </div>
       <div className="dp-sticky-bar">
-        <button type="button" className="dp-sticky-cta" onClick={() => go("contact")}>
+        <button
+          type="button"
+          className="dp-sticky-cta"
+          onClick={() => go("contact")}
+        >
           Start a project <FiArrowRight aria-hidden="true" />
         </button>
       </div>
@@ -524,7 +612,12 @@ function Poster({ view, go }) {
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            <path d="M64 31 V73" stroke="#1e78e4" strokeWidth="2.6" strokeLinecap="round" />
+            <path
+              d="M64 31 V73"
+              stroke="#1e78e4"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+            />
             <path
               d="M47 32 V58 C47 68 40 70 33 69"
               stroke="currentColor"
@@ -551,7 +644,8 @@ function Poster({ view, go }) {
       <div className="dp-statement">
         <p className="dp-kicker">Portfolio · 2026</p>
         <h1 className="dp-h1">
-          I bridge business goals and software engineering to build digital products that deliver{" "}
+          I bridge business goals and software engineering to build digital
+          products that deliver{" "}
           <span className="dp-mark-text">measurable results</span>.
         </h1>
         <span className="dp-status">
@@ -592,7 +686,10 @@ function Poster({ view, go }) {
           ))}
         </div>
         <span className="dp-divider" aria-hidden="true" />
-        <button className="dp-btn dp-btn-primary dp-poster-cta" onClick={() => go("contact")}>
+        <button
+          className="dp-btn dp-btn-primary dp-poster-cta"
+          onClick={() => go("contact")}
+        >
           Start a project <FiArrowRight aria-hidden="true" />
         </button>
       </div>
@@ -630,7 +727,8 @@ function useReveal(deps) {
     if (!root) return;
     const els = root.querySelectorAll(".dp-reveal");
     const reduce =
-      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce || !("IntersectionObserver" in window)) {
       els.forEach((el) => el.classList.add("is-in"));
       return;
@@ -663,7 +761,8 @@ function ImpactStat({ value, label, index }) {
   const [on, setOn] = useState(
     () =>
       typeof window !== "undefined" &&
-      ((window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ||
+      ((window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) ||
         !("IntersectionObserver" in window)),
   );
   const [display, setDisplay] = useState(value);
@@ -688,7 +787,9 @@ function ImpactStat({ value, label, index }) {
             const p = Math.min(1, (now - start) / dur);
             const eased = 1 - Math.pow(1 - p, 3);
             const cur = target * eased;
-            setDisplay(`${prefix}${isInt ? Math.round(cur) : cur.toFixed(1)}${suffix}`);
+            setDisplay(
+              `${prefix}${isInt ? Math.round(cur) : cur.toFixed(1)}${suffix}`,
+            );
             if (p < 1) requestAnimationFrame(step);
           };
           requestAnimationFrame(step);
@@ -743,7 +844,8 @@ function WorkList({ onOpen, filter, setFilter }) {
     if (!el) return;
     const active = el.querySelector(".dp-filter.is-active");
     if (!active) return;
-    const target = active.offsetLeft - (el.clientWidth - active.offsetWidth) / 2;
+    const target =
+      active.offsetLeft - (el.clientWidth - active.offsetWidth) / 2;
     el.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
   }, [filter]);
 
@@ -751,8 +853,15 @@ function WorkList({ onOpen, filter, setFilter }) {
     <section className="dp-view">
       <div className="dp-work-head">
         <p className="dp-label">Selected work · {shown.length}</p>
-        <div className={"dp-filters-wrap" + (moreRight ? " can-scroll-end" : "")}>
-          <div className="dp-filters" role="group" aria-label="Filter work" ref={filtersRef}>
+        <div
+          className={"dp-filters-wrap" + (moreRight ? " can-scroll-end" : "")}
+        >
+          <div
+            className="dp-filters"
+            role="group"
+            aria-label="Filter work"
+            ref={filtersRef}
+          >
             {FILTERS.map((f) => (
               <button
                 key={f}
@@ -814,14 +923,19 @@ function Gallery({ images, title, gradient, status, fallbackWord, tall }) {
     el.scrollTo({ left: clamped * el.clientWidth, behavior: "smooth" });
   };
   // Only closes over images.length, which is why that alone is the dependency.
-  const lbClamp = useCallback((i) => Math.max(0, Math.min(images.length - 1, i)), [images.length]);
+  const lbClamp = useCallback(
+    (i) => Math.max(0, Math.min(images.length - 1, i)),
+    [images.length],
+  );
 
   useEffect(() => {
     if (lightbox === null) return;
     const onKey = (e) => {
       if (e.key === "Escape") setLightbox(null);
-      else if (e.key === "ArrowRight") setLightbox((v) => (v === null ? v : lbClamp(v + 1)));
-      else if (e.key === "ArrowLeft") setLightbox((v) => (v === null ? v : lbClamp(v - 1)));
+      else if (e.key === "ArrowRight")
+        setLightbox((v) => (v === null ? v : lbClamp(v + 1)));
+      else if (e.key === "ArrowLeft")
+        setLightbox((v) => (v === null ? v : lbClamp(v - 1)));
     };
     window.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
@@ -850,7 +964,11 @@ function Gallery({ images, title, gradient, status, fallbackWord, tall }) {
                 className="dp-gallery-slide"
                 key={src}
                 onClick={() => setLightbox(i)}
-                aria-label={multi ? `Enlarge ${title} screen ${i + 1}` : `Enlarge ${title}`}
+                aria-label={
+                  multi
+                    ? `Enlarge ${title} screen ${i + 1}`
+                    : `Enlarge ${title}`
+                }
               >
                 <img
                   src={src}
@@ -1004,7 +1122,9 @@ function Diagram({ kind }) {
               Vendor<small>True bugs — backend &amp; code</small>
             </span>
           </div>
-          <span className="dp-dgm-tag dp-dgm-tag-bad">5+ tickets/day · overnight on-call</span>
+          <span className="dp-dgm-tag dp-dgm-tag-bad">
+            5+ tickets/day · overnight on-call
+          </span>
         </div>
         <div className="dp-dgm-lane">
           <span className="dp-dgm-lane-l dp-dgm-after">After</span>
@@ -1027,9 +1147,12 @@ function Diagram({ kind }) {
               Vendor<small>True bugs — backend &amp; code</small>
             </span>
           </div>
-          <span className="dp-dgm-tag dp-dgm-tag-good">2–3 tickets/week · no on-call</span>
+          <span className="dp-dgm-tag dp-dgm-tag-good">
+            2–3 tickets/week · no on-call
+          </span>
           <span className="dp-dgm-note">
-            After hours, the Service Center Team escalates directly to CONA — not a Tier 2 on-call.
+            After hours, the Service Center Team escalates directly to CONA —
+            not a Tier 2 on-call.
           </span>
         </div>
       </div>
@@ -1039,7 +1162,11 @@ function Diagram({ kind }) {
     const DIMS = [
       { name: "Project", pk: "ProjectID", fields: "Name · Status" },
       { name: "Objective", pk: "ObjectiveID", fields: "Name · 2026 target" },
-      { name: "Activity Type", pk: "ActivityTypeID", fields: "Name · Category" },
+      {
+        name: "Activity Type",
+        pk: "ActivityTypeID",
+        fields: "Name · Category",
+      },
       { name: "Competency", pk: "BehaviorID", fields: "Behavior · Competency" },
     ];
     const PAGES = [
@@ -1139,8 +1266,8 @@ function Diagram({ kind }) {
         <div className="dp-schema-stage">
           <span className="dp-schema-tag">1 · Ask in Teams</span>
           <span className="dp-agent-bubble">
-            &ldquo;Create a user story for resetting a driver&rsquo;s app PIN from the login screen
-            — under the Driver Sign-in feature.&rdquo;
+            &ldquo;Create a user story for resetting a driver&rsquo;s app PIN
+            from the login screen — under the Driver Sign-in feature.&rdquo;
           </span>
         </div>
         <span className="dp-schema-arrow" aria-hidden="true">
@@ -1150,7 +1277,9 @@ function Diagram({ kind }) {
           <span className="dp-schema-tag">2 · Copilot Studio agent</span>
           <span className="dp-dgm-node dp-dgm-good">
             Interprets the request &middot; grounded on the live board
-            <small>Reads &amp; writes work items through the Azure DevOps connector</small>
+            <small>
+              Reads &amp; writes work items through the Azure DevOps connector
+            </small>
           </span>
         </div>
         <span className="dp-schema-arrow" aria-hidden="true">
@@ -1175,7 +1304,10 @@ function Diagram({ kind }) {
           <span className="dp-schema-tag">4 · I confirm, then it saves</span>
           <span className="dp-dgm-node">
             Human in the loop
-            <small>Nothing is written to Azure DevOps until I review and approve the draft</small>
+            <small>
+              Nothing is written to Azure DevOps until I review and approve the
+              draft
+            </small>
           </span>
         </div>
       </div>
@@ -1200,7 +1332,8 @@ function Detail({ p, onBack, filter = "All" }) {
   return (
     <section className="dp-view dp-detail">
       <button className="dp-back" onClick={onBack}>
-        <FiArrowLeft aria-hidden="true" /> {filter === "All" ? "All work" : filter}
+        <FiArrowLeft aria-hidden="true" />{" "}
+        {filter === "All" ? "All work" : filter}
       </button>
       {gallery}
       <div className="dp-detail-head">
@@ -1242,12 +1375,22 @@ function Detail({ p, onBack, filter = "All" }) {
         </div>
         <div className="dp-detail-links">
           {p.live && (
-            <a className="dp-btn dp-btn-primary" href={p.live} target="_blank" rel="noreferrer">
+            <a
+              className="dp-btn dp-btn-primary"
+              href={p.live}
+              target="_blank"
+              rel="noreferrer"
+            >
               Visit live <FiArrowUpRight aria-hidden="true" />
             </a>
           )}
           {p.code && (
-            <a className="dp-btn dp-btn-ghost" href={p.code} target="_blank" rel="noreferrer">
+            <a
+              className="dp-btn dp-btn-ghost"
+              href={p.code}
+              target="_blank"
+              rel="noreferrer"
+            >
               <FiGithub aria-hidden="true" /> View code
             </a>
           )}
@@ -1274,7 +1417,9 @@ function Detail({ p, onBack, filter = "All" }) {
           {/* The diagram visualizes the approach — placed right after it, before the outcome. */}
           {p.diagram && (
             <figure className="dp-study-figure dp-reveal">
-              <figcaption className="dp-study-figcap">{DIAGRAM_CAPTION[p.diagram]}</figcaption>
+              <figcaption className="dp-study-figcap">
+                {DIAGRAM_CAPTION[p.diagram]}
+              </figcaption>
               <Diagram kind={p.diagram} />
             </figure>
           )}
@@ -1287,7 +1432,11 @@ function Detail({ p, onBack, filter = "All" }) {
               <span className="dp-study-l">Results</span>
               <div className="dp-metrics">
                 {METRICS[p.title].map((m, i) => (
-                  <div className="dp-metric dp-reveal" style={{ "--i": i }} key={m.value + m.label}>
+                  <div
+                    className="dp-metric dp-reveal"
+                    style={{ "--i": i }}
+                    key={m.value + m.label}
+                  >
                     <span className="dp-metric-v">{m.value}</span>
                     <span className="dp-metric-l">{m.label}</span>
                   </div>
@@ -1297,7 +1446,9 @@ function Detail({ p, onBack, filter = "All" }) {
           )}
         </div>
       ) : (
-        <p className="dp-detail-note">Your challenge → approach → outcome write-up goes here.</p>
+        <p className="dp-detail-note">
+          Your challenge → approach → outcome write-up goes here.
+        </p>
       )}
     </section>
   );
@@ -1310,7 +1461,12 @@ function About({ go }) {
       <div className="dp-bento" ref={bentoRef}>
         <div className="dp-bento-left">
           <div className="dp-bento-tile dp-bento-facts">
-            <img className="dp-facts-avatar" src={HEADSHOT_SRC} alt="Jazz Harris" loading="lazy" />
+            <img
+              className="dp-facts-avatar"
+              src={HEADSHOT_SRC}
+              alt="Jazz Harris"
+              loading="lazy"
+            />
             <div className="dp-facts-main">
               <p className="dp-sub">Quick facts</p>
               <div className="dp-about-facts">
@@ -1335,7 +1491,8 @@ function About({ go }) {
                   <div>
                     <span className="dp-fact-l">Leads</span>
                     <span className="dp-fact-v">
-                      Complex, high-visibility data &amp; AI initiatives, from framing to delivery
+                      Complex, high-visibility data &amp; AI initiatives, from
+                      framing to delivery
                     </span>
                   </div>
                 </div>
@@ -1343,7 +1500,9 @@ function About({ go }) {
                   <FiBookOpen aria-hidden="true" />
                   <div>
                     <span className="dp-fact-l">Studied</span>
-                    <span className="dp-fact-v">B.A. Computer Science · Elon University</span>
+                    <span className="dp-fact-v">
+                      B.A. Computer Science · Elon University
+                    </span>
                   </div>
                 </div>
                 <div className="dp-fact">
@@ -1352,7 +1511,12 @@ function About({ go }) {
                     <span className="dp-fact-l">Studied abroad</span>
                     <span className="dp-fact-v">
                       Dublin, Ireland ·{" "}
-                      <a className="dp-link" href={FIE_BLOG} target="_blank" rel="noreferrer">
+                      <a
+                        className="dp-link"
+                        href={FIE_BLOG}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
                         FIE
                       </a>
                     </span>
@@ -1366,7 +1530,9 @@ function About({ go }) {
             <summary className="dp-acc-sum">
               <span className="dp-acc-head">
                 <span className="dp-sub">Tools &amp; technologies</span>
-                <span className="dp-acc-preview">Full-stack dev · AI &amp; LLM</span>
+                <span className="dp-acc-preview">
+                  Full-stack dev · AI &amp; LLM
+                </span>
               </span>
               <FiChevronDown className="dp-acc-chev" aria-hidden="true" />
             </summary>
@@ -1399,24 +1565,35 @@ function About({ go }) {
         <div className="dp-bento-right">
           <div className="dp-bento-tile dp-bento-bio">
             <p className="dp-label">About</p>
-            <h2 className="dp-detail-h">Analyst by training, builder by craft.</h2>
+            <h2 className="dp-detail-h">
+              Analyst by training, builder by craft.
+            </h2>
             <p className="dp-p">
-              I studied Computer Science at Elon University, with minors in Art History and Digital
-              Art, a blend that shapes how I work: technical problem-solving with a designer's eye.
-              I also studied abroad in Dublin through FIE (Foundation for International Education),
-              completing a software-engineering internship and writing about it on the{" "}
-              <a className="dp-link" href={FIE_BLOG} target="_blank" rel="noreferrer">
+              I studied Computer Science at Elon University, with minors in Art
+              History and Digital Art, a blend that shapes how I work: technical
+              problem-solving with a designer's eye. I also studied abroad in
+              Dublin through FIE (Foundation for International Education),
+              completing a software-engineering internship and writing about it
+              on the{" "}
+              <a
+                className="dp-link"
+                href={FIE_BLOG}
+                target="_blank"
+                rel="noreferrer"
+              >
                 program blog
               </a>
-              . Since then I've worked across both the technical and business sides of software,
-              turning complex ideas into solutions that create real value.
+              . Since then I've worked across both the technical and business
+              sides of software, turning complex ideas into solutions that
+              create real value.
             </p>
             <p className="dp-p">
-              Today I'm a Data Solutions Lead II at Coca-Cola Consolidated, on the Data Products
-              &amp; Analytics team, where I take the business's most ambiguous problems and turn
-              them into structured solutions — defining the KPIs and decision frameworks, aligning
-              stakeholders, and leading the work from framing through delivery with data, AI, and
-              automation. Outside of work, through{" "}
+              Today I'm a Data Solutions Lead II at Coca-Cola Consolidated, on
+              the Data Products &amp; Analytics team, where I take the
+              business's most ambiguous problems and turn them into structured
+              solutions — defining the KPIs and decision frameworks, aligning
+              stakeholders, and leading the work from framing through delivery
+              with data, AI, and automation. Outside of work, through{" "}
               <a
                 className="dp-link"
                 href="https://jazzharrisstudio.com"
@@ -1425,9 +1602,10 @@ function About({ go }) {
               >
                 Jazz Harris Studio
               </a>
-              , I build websites, custom software, and tools for businesses and entrepreneurs. When
-              I'm not building something: traveling, hiking, Legos, anime, gaming, anything with
-              four wheels or two, and taking my dog Echo on adventures at the Whitewater Center.
+              , I build websites, custom software, and tools for businesses and
+              entrepreneurs. When I'm not building something: traveling, hiking,
+              Legos, anime, gaming, anything with four wheels or two, and taking
+              my dog Echo on adventures at the Whitewater Center.
             </p>
           </div>
 
@@ -1444,7 +1622,11 @@ function About({ go }) {
             <div className="dp-acc-body">
               <div className="dp-bento-skills">
                 {SERVICES.map(({ Icon, title, body }, i) => (
-                  <div className="dp-service dp-reveal" style={{ "--i": i }} key={title}>
+                  <div
+                    className="dp-service dp-reveal"
+                    style={{ "--i": i }}
+                    key={title}
+                  >
                     <span className="dp-service-icn">
                       <Icon aria-hidden="true" />
                     </span>
@@ -1462,7 +1644,12 @@ function About({ go }) {
         <p className="dp-label">By the numbers</p>
         <div className="dp-impact">
           {IMPACT.map((s, i) => (
-            <ImpactStat key={s.value + s.label} value={s.value} label={s.label} index={i} />
+            <ImpactStat
+              key={s.value + s.label}
+              value={s.value}
+              label={s.label}
+              index={i}
+            />
           ))}
         </div>
       </div>
@@ -1478,7 +1665,10 @@ function About({ go }) {
           >
             <FiFileText aria-hidden="true" /> Résumé
           </a>
-          <button className="dp-btn dp-btn-primary" onClick={() => go("contact")}>
+          <button
+            className="dp-btn dp-btn-primary"
+            onClick={() => go("contact")}
+          >
             Start a project <FiArrowRight aria-hidden="true" />
           </button>
         </div>
@@ -1492,7 +1682,13 @@ function About({ go }) {
 // longer produce static HTML the crawler can read) — this name and every
 // field here must match that markup exactly.
 const PROJECT_FORM_NAME = "project-request";
-const PROJECT_FORM_INITIAL = { firstName: "", lastName: "", email: "", phone: "", description: "" };
+const PROJECT_FORM_INITIAL = {
+  firstName: "",
+  lastName: "",
+  email: "",
+  phone: "",
+  description: "",
+};
 const PROJECT_FORM_MAX_FILES = 5;
 const PROJECT_FORM_MAX_MB = 10;
 
@@ -1515,7 +1711,10 @@ function ContactModal({ open, onClose }) {
     window.addEventListener("keydown", onKey);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const t = setTimeout(() => firstFieldRef.current && firstFieldRef.current.focus(), 60);
+    const t = setTimeout(
+      () => firstFieldRef.current && firstFieldRef.current.focus(),
+      60,
+    );
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
@@ -1539,7 +1738,8 @@ function ContactModal({ open, onClose }) {
 
   if (!open || typeof document === "undefined") return null;
 
-  const setField = (key) => (e) => setValues((v) => ({ ...v, [key]: e.target.value }));
+  const setField = (key) => (e) =>
+    setValues((v) => ({ ...v, [key]: e.target.value }));
 
   const addLink = () => {
     const v = linkInput.trim();
@@ -1613,7 +1813,11 @@ function ContactModal({ open, onClose }) {
             </span>
             <h3 className="dp-modal-h">Got it — thanks!</h3>
             <p className="dp-modal-sub">I reply within 24 hours. Talk soon.</p>
-            <button type="button" className="dp-btn dp-btn-primary" onClick={onClose}>
+            <button
+              type="button"
+              className="dp-btn dp-btn-primary"
+              onClick={onClose}
+            >
               Done
             </button>
           </div>
@@ -1621,7 +1825,9 @@ function ContactModal({ open, onClose }) {
           <form className="dp-modal-form" onSubmit={submit} noValidate>
             <p className="dp-label dp-modal-kicker">Get in touch</p>
             <h3 className="dp-modal-h">Tell me what's on your mind</h3>
-            <p className="dp-modal-sub">I reply within 24 hours. No obligation.</p>
+            <p className="dp-modal-sub">
+              I reply within 24 hours. No obligation.
+            </p>
 
             <div className="dp-modal-row2">
               <label className="dp-field">
@@ -1739,15 +1945,17 @@ function ContactModal({ open, onClose }) {
                   setDragOver(false);
                   addFiles(e.dataTransfer.files);
                 }}
-                onClick={() => fileInputRef.current && fileInputRef.current.click()}
+                onClick={() =>
+                  fileInputRef.current && fileInputRef.current.click()
+                }
               >
                 <FiPaperclip aria-hidden="true" />
                 <span>
                   <b>Drop sketches / screenshots here</b>, or click to browse
                 </span>
                 <span className="dp-drop-hint">
-                  PNG, JPG, PDF · up to {PROJECT_FORM_MAX_FILES} files · {PROJECT_FORM_MAX_MB} MB
-                  each
+                  PNG, JPG, PDF · up to {PROJECT_FORM_MAX_FILES} files ·{" "}
+                  {PROJECT_FORM_MAX_MB} MB each
                 </span>
                 <input
                   ref={fileInputRef}
@@ -1778,7 +1986,8 @@ function ContactModal({ open, onClose }) {
 
             {status === "error" && (
               <p className="dp-modal-error">
-                Something went wrong sending that. Please try again, or email me directly at{" "}
+                Something went wrong sending that. Please try again, or email me
+                directly at{" "}
                 <a className="dp-link" href={GMAIL_COMPOSE}>
                   {EMAIL}
                 </a>
@@ -1800,7 +2009,8 @@ function ContactModal({ open, onClose }) {
               )}
             </button>
             <p className="dp-modal-privacy">
-              <FiLock aria-hidden="true" /> Goes straight to Jazz. Never shared or sold.
+              <FiLock aria-hidden="true" /> Goes straight to Jazz. Never shared
+              or sold.
             </p>
           </form>
         )}
@@ -1818,8 +2028,8 @@ function Contact() {
         <p className="dp-label">Contact</p>
         <h2 className="dp-cta-h">Let's build something that works.</h2>
         <p className="dp-cta-sub">
-          Got a project, a problem, or a half-formed idea? Tell me about it below, and I read
-          everything.
+          Got a project, a problem, or a half-formed idea? Tell me about it
+          below, and I read everything.
         </p>
       </div>
 

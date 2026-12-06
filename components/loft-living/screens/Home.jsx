@@ -29,8 +29,16 @@ function getGreeting(hour) {
   return "Good evening";
 }
 
-export default function HomeScreen({ requests, amount, card, onNavigate, onOpen }) {
-  const open = requests.filter((r) => r.status !== "Resolved" && r.status !== "Cancelled");
+export default function HomeScreen({
+  requests,
+  amount,
+  card,
+  onNavigate,
+  onOpen,
+}) {
+  const open = requests.filter(
+    (r) => r.status !== "Resolved" && r.status !== "Cancelled",
+  );
   const hour = getGreetingHour();
   const [nextEventTitle, nextEventWhen] = DETAIL_CONTENT.events.rows[0];
   return (
@@ -48,7 +56,9 @@ export default function HomeScreen({ requests, amount, card, onNavigate, onOpen 
       </div>
       <button type="button" className="lead" onClick={() => onNavigate("pay")}>
         <div className="l1">{amount > 0 ? "Rent due Aug 1" : "Rent"}</div>
-        <div className="l2">{amount > 0 ? `$${fmt(amount)}` : "Paid in full"}</div>
+        <div className="l2">
+          {amount > 0 ? `$${fmt(amount)}` : "Paid in full"}
+        </div>
         <div className="l3">No hidden fees · partial payments OK</div>
         {amount > 0 && (
           <div className="cta">
@@ -69,7 +79,11 @@ export default function HomeScreen({ requests, amount, card, onNavigate, onOpen 
         </div>
       )}
       <div className="row2">
-        <button type="button" className="mini" onClick={() => onNavigate("maintenance")}>
+        <button
+          type="button"
+          className="mini"
+          onClick={() => onNavigate("maintenance")}
+        >
           <FiTool aria-hidden="true" />
           <div className="t">
             {open.length
@@ -77,7 +91,9 @@ export default function HomeScreen({ requests, amount, card, onNavigate, onOpen 
               : "No open requests"}
           </div>
           <div className="s">
-            {open[0] ? `${open[0].title} · ${open[0].status.toLowerCase()}` : "All caught up"}
+            {open[0]
+              ? `${open[0].title} · ${open[0].status.toLowerCase()}`
+              : "All caught up"}
           </div>
         </button>
         <button
@@ -91,14 +107,23 @@ export default function HomeScreen({ requests, amount, card, onNavigate, onOpen 
         </button>
       </div>
       <div className="strip">
-        <button type="button" className="stripitem" onClick={() => onOpen("rewards")}>
+        <button
+          type="button"
+          className="stripitem"
+          onClick={() => onOpen("rewards")}
+        >
           <div className="dot">
             <FiAward aria-hidden="true" />
           </div>
           <span>Rewards</span>
         </button>
         {STRIP_LINKS.map(({ key, l, Icon }) => (
-          <button type="button" className="stripitem" key={key} onClick={() => onOpen(key)}>
+          <button
+            type="button"
+            className="stripitem"
+            key={key}
+            onClick={() => onOpen(key)}
+          >
             <div className="dot">
               <Icon aria-hidden="true" />
             </div>
@@ -106,7 +131,11 @@ export default function HomeScreen({ requests, amount, card, onNavigate, onOpen 
           </button>
         ))}
       </div>
-      <button type="button" className="upcoming" onClick={() => onOpen("events")}>
+      <button
+        type="button"
+        className="upcoming"
+        onClick={() => onOpen("events")}
+      >
         <div className="up-icon" aria-hidden="true">
           <FiCalendar />
         </div>

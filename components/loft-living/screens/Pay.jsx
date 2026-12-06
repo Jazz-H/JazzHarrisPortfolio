@@ -11,7 +11,13 @@ import {
   FiPlus,
   FiTrash2,
 } from "react-icons/fi";
-import { BackHeader, FormCard, FormField, FormHead, PrimaryButton } from "../primitives";
+import {
+  BackHeader,
+  FormCard,
+  FormField,
+  FormHead,
+  PrimaryButton,
+} from "../primitives";
 import {
   BASE_RENT,
   MIN_PAYMENT,
@@ -23,7 +29,11 @@ import {
   methodLabel,
 } from "../constants";
 
-const METHOD_ICONS = { bank: FiBriefcase, card: FiCreditCard, cash: FiDollarSign };
+const METHOD_ICONS = {
+  bank: FiBriefcase,
+  card: FiCreditCard,
+  cash: FiDollarSign,
+};
 
 function AddPaymentMethodForm({ onSave, onCancel }) {
   const [type, setType] = useState("bank");
@@ -45,7 +55,10 @@ function AddPaymentMethodForm({ onSave, onCancel }) {
       if (digits.length < 4 || !routing.trim() || !bankName.trim()) return;
       onSave({ type: "bank", last4: digits.slice(-4) });
     } else {
-      onSave({ type: "cash", code: String(Math.floor(100000 + Math.random() * 900000)) });
+      onSave({
+        type: "cash",
+        code: String(Math.floor(100000 + Math.random() * 900000)),
+      });
     }
   }
 
@@ -70,7 +83,9 @@ function AddPaymentMethodForm({ onSave, onCancel }) {
                 <span className="pmtype-t">{pt.label}</span>
                 <span className="pmtype-s">{pt.sub}</span>
               </span>
-              <span className={"pmtype-radio" + (type === pt.key ? " on" : "")} />
+              <span
+                className={"pmtype-radio" + (type === pt.key ? " on" : "")}
+              />
             </button>
           );
         })}
@@ -144,8 +159,8 @@ function AddPaymentMethodForm({ onSave, onCancel }) {
       {type === "cash" && (
         <>
           <p className="cash-note">
-            We&rsquo;ll generate a payment code you can take to any participating retail location to
-            pay your rent in cash.
+            We&rsquo;ll generate a payment code you can take to any
+            participating retail location to pay your rent in cash.
           </p>
           <PrimaryButton type="submit">Get payment code</PrimaryButton>
         </>
@@ -234,7 +249,14 @@ function AddPaymentMethodForm({ onSave, onCancel }) {
   );
 }
 
-function PaymentMethodsScreen({ cards, activeCardId, onSetActive, onDelete, onAddNew, onBack }) {
+function PaymentMethodsScreen({
+  cards,
+  activeCardId,
+  onSetActive,
+  onDelete,
+  onAddNew,
+  onBack,
+}) {
   return (
     <div className="screen">
       <BackHeader title="Payment Methods" onBack={onBack} />
@@ -252,7 +274,9 @@ function PaymentMethodsScreen({ cards, activeCardId, onSetActive, onDelete, onAd
                   onClick={() => onSetActive(c.id)}
                   aria-pressed={c.id === activeCardId}
                 >
-                  <span className={"radio" + (c.id === activeCardId ? " on" : "")}>
+                  <span
+                    className={"radio" + (c.id === activeCardId ? " on" : "")}
+                  >
                     {c.id === activeCardId && <FiCheck aria-hidden="true" />}
                   </span>
                   <Icon aria-hidden="true" className="pm-icon" />
@@ -490,7 +514,11 @@ export default function PayScreen({
     const remaining = balance - paidAmount;
     const method = activeCard;
     setTimeout(() => {
-      setPaid({ amount: paidAmount, methodPhrase: methodPhrase(method), remaining });
+      setPaid({
+        amount: paidAmount,
+        methodPhrase: methodPhrase(method),
+        remaining,
+      });
       onPay(paidAmount, method);
       setPending(false);
     }, 900);
@@ -505,9 +533,13 @@ export default function PayScreen({
         <h1>Payment received</h1>
         <p>
           ${fmt(paid.amount)} paid with {paid.methodPhrase}
-          {paid.remaining > 0 ? ` · $${fmt(paid.remaining)} remaining` : " · paid in full"}
+          {paid.remaining > 0
+            ? ` · $${fmt(paid.remaining)} remaining`
+            : " · paid in full"}
         </p>
-        <PrimaryButton onClick={() => onNavigate("home")}>Back to home</PrimaryButton>
+        <PrimaryButton onClick={() => onNavigate("home")}>
+          Back to home
+        </PrimaryButton>
         <style jsx>{`
           .screen.center {
             display: flex;
@@ -631,7 +663,11 @@ export default function PayScreen({
           <span>${fmt(balance)}</span>
         </div>
       </div>
-      <button type="button" className="history-link" onClick={() => setMode("history")}>
+      <button
+        type="button"
+        className="history-link"
+        onClick={() => setMode("history")}
+      >
         View account history <FiChevronRight aria-hidden="true" />
       </button>
       {recentHistory.length > 0 && (
@@ -656,7 +692,9 @@ export default function PayScreen({
       <div className="stepper">
         <button
           type="button"
-          onClick={() => setPayAmount((a) => Math.max(MIN_PAYMENT, a - PAY_STEP))}
+          onClick={() =>
+            setPayAmount((a) => Math.max(MIN_PAYMENT, a - PAY_STEP))
+          }
           disabled={pending || clampedPay <= MIN_PAYMENT}
           aria-label="Decrease payment amount"
         >
@@ -673,14 +711,18 @@ export default function PayScreen({
         </button>
       </div>
       <p className="note">
-        Partial payments are OK — pay any amount up to your full balance of ${fmt(balance)}. The
-        base rent amount itself can&rsquo;t be changed.
+        Partial payments are OK — pay any amount up to your full balance of $
+        {fmt(balance)}. The base rent amount itself can&rsquo;t be changed.
       </p>
 
       {activeCard && (
         <div className="method">
           <span>{methodLabel(activeCard)}</span>
-          <button type="button" onClick={() => setMode("manage")} disabled={pending}>
+          <button
+            type="button"
+            onClick={() => setMode("manage")}
+            disabled={pending}
+          >
             Manage
           </button>
         </div>
@@ -693,7 +735,8 @@ export default function PayScreen({
       >
         {pending ? (
           <span className="spinner-row">
-            <span className="spinner" aria-hidden="true" /> Processing payment&hellip;
+            <span className="spinner" aria-hidden="true" /> Processing
+            payment&hellip;
           </span>
         ) : activeCard ? (
           `Pay $${fmt(clampedPay)} with ${methodPhrase(activeCard)}`

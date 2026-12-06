@@ -106,7 +106,11 @@ function NewRequestForm({ onAdd, onClose }) {
         {photo ? (
           <div className="photo-preview">
             <img src={photo.url} alt="" />
-            <button type="button" onClick={removePhoto} aria-label="Remove photo">
+            <button
+              type="button"
+              onClick={removePhoto}
+              aria-label="Remove photo"
+            >
               <FiX aria-hidden="true" />
             </button>
           </div>
@@ -239,11 +243,15 @@ function RequestTimeline({ request }) {
               <span className={"tdot" + (reached ? " done" : "")}>
                 {reached && <FiCheck aria-hidden="true" />}
               </span>
-              {!isLast && <span className={"tbar" + (i < stage ? " done" : "")} />}
+              {!isLast && (
+                <span className={"tbar" + (i < stage ? " done" : "")} />
+              )}
             </div>
             <div className="tbody">
               <div className={"tlabel" + (reached ? " done" : "")}>{label}</div>
-              {label === "Submitted" && <div className="tdate">{request.date}</div>}
+              {label === "Submitted" && (
+                <div className="tdate">{request.date}</div>
+              )}
               {label === "Resolved" && reached && request.resolvedDate && (
                 <div className="tdate">{request.resolvedDate}</div>
               )}
@@ -344,14 +352,17 @@ function RequestDetail({ request, onBack, onCancel }) {
       ? [
           [
             "Assigned to",
-            request.eta ? `${request.assignee} · ETA ${request.eta}` : request.assignee,
+            request.eta
+              ? `${request.assignee} · ETA ${request.eta}`
+              : request.assignee,
           ],
         ]
       : []),
     ["Priority", request.urgent ? "Urgent" : "Standard"],
     ["OK to enter", request.okToEnter ? "Yes" : "No"],
   ];
-  const cancellable = request.status === "Submitted" || request.status === "In progress";
+  const cancellable =
+    request.status === "Submitted" || request.status === "In progress";
   return (
     <div className="screen">
       <BackHeader title="Request details" onBack={onBack} />
@@ -382,7 +393,11 @@ function RequestDetail({ request, onBack, onCancel }) {
         )}
       </DetailCard>
       {cancellable && (
-        <button type="button" className="cancel-btn" onClick={() => onCancel(request.id)}>
+        <button
+          type="button"
+          className="cancel-btn"
+          onClick={() => onCancel(request.id)}
+        >
           Cancel request
         </button>
       )}
@@ -471,7 +486,12 @@ function RequestDetail({ request, onBack, onCancel }) {
   );
 }
 
-export default function MaintenanceScreen({ requests, onAdd, onCancel, initialFormOpen }) {
+export default function MaintenanceScreen({
+  requests,
+  onAdd,
+  onCancel,
+  initialFormOpen,
+}) {
   const [formOpen, setFormOpen] = useState(!!initialFormOpen);
   const [selectedId, setSelectedId] = useState(null);
   const selected = requests.find((r) => r.id === selectedId) || null;
@@ -483,7 +503,11 @@ export default function MaintenanceScreen({ requests, onAdd, onCancel, initialFo
 
   if (selected) {
     return (
-      <RequestDetail request={selected} onBack={() => setSelectedId(null)} onCancel={onCancel} />
+      <RequestDetail
+        request={selected}
+        onBack={() => setSelectedId(null)}
+        onCancel={onCancel}
+      />
     );
   }
 
@@ -493,11 +517,18 @@ export default function MaintenanceScreen({ requests, onAdd, onCancel, initialFo
       {formOpen ? (
         <NewRequestForm onAdd={handleAdd} onClose={() => setFormOpen(false)} />
       ) : (
-        <PrimaryButton onClick={() => setFormOpen(true)}>+ New request</PrimaryButton>
+        <PrimaryButton onClick={() => setFormOpen(true)}>
+          + New request
+        </PrimaryButton>
       )}
       <div className="list">
         {requests.map((r) => (
-          <button type="button" className="row" key={r.id} onClick={() => setSelectedId(r.id)}>
+          <button
+            type="button"
+            className="row"
+            key={r.id}
+            onClick={() => setSelectedId(r.id)}
+          >
             {r.photoUrl ? (
               <img className="thumb photo" src={r.photoUrl} alt="" />
             ) : (

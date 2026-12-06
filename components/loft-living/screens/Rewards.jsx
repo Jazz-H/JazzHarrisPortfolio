@@ -1,4 +1,12 @@
-import { FiAward, FiCheck, FiClock, FiCreditCard, FiLock, FiStar, FiTool } from "react-icons/fi";
+import {
+  FiAward,
+  FiCheck,
+  FiClock,
+  FiCreditCard,
+  FiLock,
+  FiStar,
+  FiTool,
+} from "react-icons/fi";
 import { BackHeader, SectionLabel } from "../primitives";
 import {
   REWARD_CATALOG,
@@ -13,14 +21,23 @@ import {
   nextTier,
 } from "../constants";
 
-const BENEFIT_ICONS = { tool: FiTool, creditCard: FiCreditCard, clock: FiClock };
+const BENEFIT_ICONS = {
+  tool: FiTool,
+  creditCard: FiCreditCard,
+  clock: FiClock,
+};
 
 // No tabs — the whole screen is one continuous scroll. Top-rated resident
 // apps don't gamify rewards at all, but reviewers of the ones that do
 // nest content behind tabs specifically complain about losing their place
 // when navigation goes more than one level deep, so this applies that
 // lesson instead of inventing a feature none of them actually have.
-export default function RewardsScreen({ onBack, history, redeemedRewards = [], onRedeem }) {
+export default function RewardsScreen({
+  onBack,
+  history,
+  redeemedRewards = [],
+  onRedeem,
+}) {
   const count = paymentsCount(history);
   const points = rewardsPoints(history) - spentPoints(redeemedRewards);
   const credits = rewardsCredits(history);
@@ -28,13 +45,20 @@ export default function RewardsScreen({ onBack, history, redeemedRewards = [], o
   const next = nextTier(history);
   const into = next ? count - tier.minPayments : 0;
   const needed = next ? next.minPayments - tier.minPayments : 0;
-  const progressPct = next ? Math.min(100, Math.round((into / needed) * 100)) : 100;
+  const progressPct = next
+    ? Math.min(100, Math.round((into / needed) * 100))
+    : 100;
 
   const earnEvents = history
     .filter((t) => t.amount < 0)
     .slice()
     .reverse()
-    .map((t) => ({ id: `pay-${t.id}`, desc: t.desc, date: t.date, delta: POINTS_PER_PAYMENT }));
+    .map((t) => ({
+      id: `pay-${t.id}`,
+      desc: t.desc,
+      date: t.date,
+      delta: POINTS_PER_PAYMENT,
+    }));
   const spendEvents = redeemedRewards
     .slice()
     .reverse()
@@ -105,15 +129,23 @@ export default function RewardsScreen({ onBack, history, redeemedRewards = [], o
           const isRedeemed = redeemedRewards.some((r) => r.key === item.key);
           const unlocked = isRedeemed || points >= item.cost;
           return (
-            <div className={"citem" + (unlocked ? "" : " locked")} key={item.key}>
+            <div
+              className={"citem" + (unlocked ? "" : " locked")}
+              key={item.key}
+            >
               <div className="cicon">
-                {unlocked ? <FiStar aria-hidden="true" /> : <FiLock aria-hidden="true" />}
+                {unlocked ? (
+                  <FiStar aria-hidden="true" />
+                ) : (
+                  <FiLock aria-hidden="true" />
+                )}
               </div>
               <div className="ctext">
                 <div className="ct">{item.label}</div>
                 {item.sub && <div className="cs">{item.sub}</div>}
                 <div className="cc">
-                  {item.cost} pts{!unlocked ? ` · ${item.cost - points} more to unlock` : ""}
+                  {item.cost} pts
+                  {!unlocked ? ` · ${item.cost - points} more to unlock` : ""}
                 </div>
               </div>
               {unlocked &&
@@ -122,7 +154,11 @@ export default function RewardsScreen({ onBack, history, redeemedRewards = [], o
                     <FiCheck aria-hidden="true" /> Redeemed
                   </span>
                 ) : (
-                  <button type="button" className="redeem-btn" onClick={() => onRedeem(item)}>
+                  <button
+                    type="button"
+                    className="redeem-btn"
+                    onClick={() => onRedeem(item)}
+                  >
                     Redeem
                   </button>
                 ))}
