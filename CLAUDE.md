@@ -15,6 +15,8 @@ Layout: By-Feature (the Next.js `pages/` stay where Next wants them)
 
 ## Agent skills
 
+Matt Pocock's skills come from the `mattpocock-skills` plugin (`claude-plugins-official`), turned on for every Claude Code session in this repo by `.claude/settings.json`; it updates itself.
+
 ### Issue tracker
 
 Issues and specs live in this repo's GitHub Issues (gh CLI). See `docs/agents/issue-tracker.md`.
