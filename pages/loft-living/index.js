@@ -2,9 +2,12 @@ import { useEffect } from "react";
 import Head from "next/head";
 import dynamic from "next/dynamic";
 
-const LoftLivingApp = dynamic(() => import("../../components/LoftLivingApp"), {
-  ssr: false,
-});
+const LoftLivingApp = dynamic(
+  () => import("../../features/loft-living/components/LoftLivingApp"),
+  {
+    ssr: false,
+  },
+);
 
 // iOS Safari ignores manifest.json's background_color for the PWA launch
 // splash — it only honors apple-touch-startup-image links, one per exact
@@ -46,10 +49,16 @@ export default function LoftLivingPage() {
         <meta name="robots" content="noindex" />
         <link rel="manifest" href="/loft-living/manifest.json" />
         <meta name="theme-color" content="#0B0E14" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover"
+        />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta
+          name="apple-mobile-web-app-status-bar-style"
+          content="black-translucent"
+        />
         <meta name="apple-mobile-web-app-title" content="LOFT Redesign" />
         <link rel="apple-touch-icon" href="/loft-living/icon-192.png" />
         {APPLE_SPLASH_SCREENS.map(({ w, h, dpr, file }) => (

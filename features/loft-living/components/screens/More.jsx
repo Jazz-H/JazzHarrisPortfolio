@@ -20,7 +20,7 @@ import {
   PrimaryButton,
   SectionLabel,
 } from "../primitives";
-import { MORE_SECTIONS } from "../constants";
+import { MORE_SECTIONS } from "../../models/constants";
 
 const ICONS = {
   settings: FiSettings,
@@ -78,7 +78,9 @@ export function PropertyInfoScreen({ rows, onBack }) {
         <div className="sent-card">
           <FiCheckCircle aria-hidden="true" />
           <div className="st">Message sent</div>
-          <div className="ss">The office typically responds within 1 business day.</div>
+          <div className="ss">
+            The office typically responds within 1 business day.
+          </div>
         </div>
       ) : (
         <FormCard onSubmit={submit}>
@@ -224,7 +226,12 @@ export default function MoreScreen({ onOpen, onSignOut }) {
             {section.items.map(({ key, label, sub, iconKey }) => {
               const Icon = ICONS[iconKey];
               return (
-                <button type="button" className="mrow" key={key} onClick={() => onOpen(key)}>
+                <button
+                  type="button"
+                  className="mrow"
+                  key={key}
+                  onClick={() => onOpen(key)}
+                >
                   <span className="mic">
                     <Icon aria-hidden="true" />
                   </span>

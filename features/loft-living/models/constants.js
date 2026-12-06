@@ -4,10 +4,20 @@ export const BASE_RENT = 1450;
 export const UTILITIES = 30;
 export const PAY_STEP = 50;
 export const MIN_PAYMENT = 50;
-export const CATEGORIES = ["Plumbing", "Electrical", "Appliance", "HVAC", "Pest control", "Other"];
+export const CATEGORIES = [
+  "Plumbing",
+  "Electrical",
+  "Appliance",
+  "HVAC",
+  "Pest control",
+  "Other",
+];
 
 export function fmt(n) {
-  return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return n.toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
 }
 
 // Mid-sentence and standalone display text for a payment method, shared by
@@ -27,7 +37,11 @@ export function methodLabel(m) {
 }
 
 export const PAYMENT_METHOD_TYPES = [
-  { key: "bank", label: "Bank account (ACH)", sub: "No fee · 2–3 business days" },
+  {
+    key: "bank",
+    label: "Bank account (ACH)",
+    sub: "No fee · 2–3 business days",
+  },
   { key: "card", label: "Debit or credit card", sub: "2.9% processing fee" },
   { key: "cash", label: "Cash at retail", sub: "Pay in person · $3.99 fee" },
 ];
@@ -60,8 +74,18 @@ export const REWARD_TIERS = [
 
 export const REWARD_CATALOG = [
   { key: "credit10", label: "$10 statement credit", cost: 100 },
-  { key: "parking", label: "Reserved parking upgrade", sub: "1 month", cost: 150 },
-  { key: "carpet", label: "In-unit carpet cleaning", sub: "One-time service", cost: 300 },
+  {
+    key: "parking",
+    label: "Reserved parking upgrade",
+    sub: "1 month",
+    cost: 150,
+  },
+  {
+    key: "carpet",
+    label: "In-unit carpet cleaning",
+    sub: "One-time service",
+    cost: 300,
+  },
   { key: "credit50", label: "$50 statement credit", cost: 500 },
 ];
 
@@ -85,7 +109,10 @@ export function rewardsCredits(history) {
 
 export function currentTier(history) {
   const count = paymentsCount(history);
-  return REWARD_TIERS.reduce((cur, t) => (count >= t.minPayments ? t : cur), REWARD_TIERS[0]);
+  return REWARD_TIERS.reduce(
+    (cur, t) => (count >= t.minPayments ? t : cur),
+    REWARD_TIERS[0],
+  );
 }
 
 export function nextTier(history) {
@@ -119,7 +146,8 @@ export const SEED_REQUESTS = [
     date: "Jun 28",
     status: "Resolved",
     resolvedDate: "Jun 29",
-    resolution: "Replaced capacitor and recharged refrigerant. Tested cooling for 30 minutes.",
+    resolution:
+      "Replaced capacitor and recharged refrigerant. Tested cooling for 30 minutes.",
   },
   {
     id: 3,
@@ -141,7 +169,12 @@ export const SEED_REQUESTS = [
 export const SEED_HISTORY = [
   { id: 1, date: "Jun 1", desc: "Rent", amount: BASE_RENT },
   { id: 2, date: "Jun 1", desc: "Utilities", amount: UTILITIES },
-  { id: 3, date: "Jun 3", desc: "Payment — card ····4242", amount: -(BASE_RENT + UTILITIES) },
+  {
+    id: 3,
+    date: "Jun 3",
+    desc: "Payment — card ····4242",
+    amount: -(BASE_RENT + UTILITIES),
+  },
   { id: 4, date: "Jul 1", desc: "Rent", amount: BASE_RENT },
   { id: 5, date: "Jul 1", desc: "Utilities", amount: UTILITIES },
 ];
@@ -156,7 +189,12 @@ export const MORE_SECTIONS = [
         sub: "Manage account details",
         iconKey: "settings",
       },
-      { key: "profile", label: "My Public Profile", sub: "Edit your public info", iconKey: "user" },
+      {
+        key: "profile",
+        label: "My Public Profile",
+        sub: "Edit your public info",
+        iconKey: "user",
+      },
     ],
   },
   {
@@ -176,14 +214,29 @@ export const MORE_SECTIONS = [
         iconKey: "tool",
         jump: true,
       },
-      { key: "lease", label: "My Lease", sub: "View lease documents", iconKey: "fileText" },
+      {
+        key: "lease",
+        label: "My Lease",
+        sub: "View lease documents",
+        iconKey: "fileText",
+      },
     ],
   },
   {
     label: "My Community",
     items: [
-      { key: "property", label: "Property Info", sub: "Contact & address", iconKey: "info" },
-      { key: "rewards", label: "Rewards", sub: "Points, tier & perks", iconKey: "award" },
+      {
+        key: "property",
+        label: "Property Info",
+        sub: "Contact & address",
+        iconKey: "info",
+      },
+      {
+        key: "rewards",
+        label: "Rewards",
+        sub: "Points, tier & perks",
+        iconKey: "award",
+      },
     ],
   },
 ];

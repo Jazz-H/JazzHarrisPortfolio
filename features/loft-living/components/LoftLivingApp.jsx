@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
-import { LoadingScreen, TabBar } from "./loft-living/primitives";
-import SignInScreen from "./loft-living/screens/SignIn";
-import HomeScreen from "./loft-living/screens/Home";
-import PayScreen from "./loft-living/screens/Pay";
-import MaintenanceScreen from "./loft-living/screens/Maintenance";
-import RewardsScreen from "./loft-living/screens/Rewards";
+import { LoadingScreen, TabBar } from "./primitives";
+import SignInScreen from "./screens/SignIn";
+import HomeScreen from "./screens/Home";
+import PayScreen from "./screens/Pay";
+import MaintenanceScreen from "./screens/Maintenance";
+import RewardsScreen from "./screens/Rewards";
 import MoreScreen, {
   DetailScreen,
   PropertyInfoScreen,
   AccountSettingsScreen,
-} from "./loft-living/screens/More";
+} from "./screens/More";
 import {
   AUTH_KEY,
   THEME_KEY,
@@ -19,14 +19,18 @@ import {
   SEED_HISTORY,
   DETAIL_CONTENT,
   methodPhrase,
-} from "./loft-living/constants";
+} from "../models/constants";
 
 export default function LoftLivingApp() {
   const [loading, setLoading] = useState(true);
   // Rendered client-only (see pages/loft-living/index.js, dynamic + ssr:false),
   // so reading localStorage in the initializer can't cause a hydration mismatch.
-  const [authed, setAuthed] = useState(() => window.localStorage.getItem(AUTH_KEY) === "1");
-  const [theme, setThemeState] = useState(() => window.localStorage.getItem(THEME_KEY) || "light");
+  const [authed, setAuthed] = useState(
+    () => window.localStorage.getItem(AUTH_KEY) === "1",
+  );
+  const [theme, setThemeState] = useState(
+    () => window.localStorage.getItem(THEME_KEY) || "light",
+  );
   const [view, setView] = useState("home");
   const [overlay, setOverlay] = useState(null);
   const [balance, setBalance] = useState(BASE_RENT + UTILITIES);
@@ -94,7 +98,9 @@ export default function LoftLivingApp() {
   }
 
   function cancelRequest(id) {
-    setRequests((rs) => rs.map((r) => (r.id === id ? { ...r, status: "Cancelled" } : r)));
+    setRequests((rs) =>
+      rs.map((r) => (r.id === id ? { ...r, status: "Cancelled" } : r)),
+    );
   }
 
   function handlePay(paidAmount, method) {
@@ -129,7 +135,13 @@ export default function LoftLivingApp() {
   function redeemReward(item) {
     setRedeemedRewards((rs) => [
       ...rs,
-      { id: Date.now(), key: item.key, label: item.label, cost: item.cost, date: "Just now" },
+      {
+        id: Date.now(),
+        key: item.key,
+        label: item.label,
+        cost: item.cost,
+        date: "Just now",
+      },
     ]);
   }
 
@@ -227,13 +239,17 @@ export default function LoftLivingApp() {
           --ll-warning: #b45309;
           --ll-warning-soft: #fef3e0;
           --ll-focus: #935813;
-          --ll-shadow: 0 1px 2px rgba(20, 22, 26, 0.04), 0 8px 24px -14px rgba(20, 22, 26, 0.14);
-          --ll-font-display: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+          --ll-shadow:
+            0 1px 2px rgba(20, 22, 26, 0.04),
+            0 8px 24px -14px rgba(20, 22, 26, 0.14);
+          --ll-font-display:
+            "Iowan Old Style", "Palatino Linotype", Georgia, serif;
           min-height: 100dvh;
           display: flex;
           justify-content: center;
           background: var(--ll-bg);
-          font-family: -apple-system, "Inter", "Helvetica Neue", Arial, sans-serif;
+          font-family:
+            -apple-system, "Inter", "Helvetica Neue", Arial, sans-serif;
         }
         .ll-shell[data-theme="dark"] {
           --ll-bg: #0b0e14;
@@ -255,7 +271,8 @@ export default function LoftLivingApp() {
           --ll-warning: #fbbf24;
           --ll-warning-soft: rgba(251, 191, 36, 0.15);
           --ll-focus: #d79a5e;
-          --ll-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 30px -16px rgba(0, 0, 0, 0.5);
+          --ll-shadow:
+            0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 30px -16px rgba(0, 0, 0, 0.5);
         }
         .ll-shell .phone {
           width: 100%;

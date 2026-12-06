@@ -5,8 +5,8 @@ soon" placeholder is gone. The site shows the real affinity map,
 competitive benchmark, and root-cause analysis described below, and instead
 of static hi-fi mockups, the sign-in/rent-payment/maintenance flows are a
 real, installable PWA live at `/loft-living` (source:
-`components/LoftLivingApp.jsx`). See `LOFT-LIVING-RESEARCH.md` for the
-underlying research and `components/Portfolio.jsx` (search "LOFT Living")
+`features/loft-living/components/LoftLivingApp.jsx`). See `LOFT-LIVING-RESEARCH.md` for the
+underlying research and `features/portfolio/components/Portfolio.jsx` (search "LOFT Living")
 for the live copy.
 
 Two deliberate deviations from the original plan, both upgrades: no Figma

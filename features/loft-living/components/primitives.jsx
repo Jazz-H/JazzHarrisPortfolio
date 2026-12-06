@@ -1,8 +1,20 @@
-import { FiArrowLeft, FiCreditCard, FiHome, FiMoreHorizontal, FiTool, FiX } from "react-icons/fi";
+import {
+  FiArrowLeft,
+  FiCreditCard,
+  FiHome,
+  FiMoreHorizontal,
+  FiTool,
+  FiX,
+} from "react-icons/fi";
 
 export function LoadingScreen() {
   return (
-    <div className="loading" role="status" aria-live="polite" aria-label="Loading">
+    <div
+      className="loading"
+      role="status"
+      aria-live="polite"
+      aria-label="Loading"
+    >
       <div className="mark">
         <FiHome aria-hidden="true" />
       </div>
@@ -75,7 +87,11 @@ export function LoadingScreen() {
 
 export function StatusChip({ status }) {
   const variant =
-    status === "Resolved" ? "done" : status === "Cancelled" ? "cancelled" : "progress";
+    status === "Resolved"
+      ? "done"
+      : status === "Cancelled"
+        ? "cancelled"
+        : "progress";
   return (
     <span className={"chip " + variant}>
       {status}
@@ -278,7 +294,12 @@ export function SectionLabel({ children }) {
 // with a primary action (sign in, pay, save card, submit request, send
 // message). Centralizing it means the hover/disabled/spinner states only
 // need to be right in one place.
-export function PrimaryButton({ children, className = "", type = "button", ...props }) {
+export function PrimaryButton({
+  children,
+  className = "",
+  type = "button",
+  ...props
+}) {
   return (
     <button type={type} className={`primary ${className}`} {...props}>
       {children}

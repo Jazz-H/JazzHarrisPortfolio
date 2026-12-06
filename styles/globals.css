@@ -55,14 +55,30 @@ a {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(60% 60% at 50% 0%, rgba(6, 182, 212, 0.18) 0%, transparent 60%),
-    radial-gradient(40% 40% at 80% 20%, rgba(34, 211, 238, 0.1) 0%, transparent 60%);
+    radial-gradient(
+      60% 60% at 50% 0%,
+      rgba(6, 182, 212, 0.18) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      40% 40% at 80% 20%,
+      rgba(34, 211, 238, 0.1) 0%,
+      transparent 60%
+    );
 }
 
 .dark .hero-glow {
   background:
-    radial-gradient(60% 60% at 50% 0%, rgba(34, 211, 238, 0.2) 0%, transparent 60%),
-    radial-gradient(40% 40% at 80% 20%, rgba(6, 182, 212, 0.1) 0%, transparent 60%);
+    radial-gradient(
+      60% 60% at 50% 0%,
+      rgba(34, 211, 238, 0.2) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      40% 40% at 80% 20%,
+      rgba(6, 182, 212, 0.1) 0%,
+      transparent 60%
+    );
 }
 
 /* Subtle grid background for hero */
@@ -71,8 +87,16 @@ a {
     linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
   background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse at center top, black 30%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse at center top, black 30%, transparent 80%);
+  mask-image: radial-gradient(
+    ellipse at center top,
+    black 30%,
+    transparent 80%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse at center top,
+    black 30%,
+    transparent 80%
+  );
 }
 
 .dark .grid-bg {

@@ -16,7 +16,10 @@ export default function Sitemap() {
 export async function getServerSideProps({ res }) {
   const sitemap = generateSiteMap();
   res.setHeader("Content-Type", "text/xml");
-  res.setHeader("Cache-Control", "public, s-maxage=86400, stale-while-revalidate=43200");
+  res.setHeader(
+    "Cache-Control",
+    "public, s-maxage=86400, stale-while-revalidate=43200",
+  );
   res.write(sitemap);
   res.end();
   return { props: {} };
