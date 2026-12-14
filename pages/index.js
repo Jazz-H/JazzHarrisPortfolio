@@ -16,7 +16,6 @@ const STRUCTURED_DATA = {
       jobTitle: "Data Solutions Lead II",
       description:
         "Data solutions lead and software engineer who bridges business goals and software engineering to build digital products that deliver measurable results.",
-      worksFor: { "@type": "Organization", name: "Coca-Cola Consolidated" },
       alumniOf: { "@type": "CollegeOrUniversity", name: "Elon University" },
       knowsAbout: [
         "Web Development",

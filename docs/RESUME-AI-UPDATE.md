@@ -57,10 +57,9 @@ Short variant if space is tight:
 
 ## Source of truth (where each claim shows up in the portfolio)
 
-- **Copilot Studio + Azure DevOps agent** — About → AI & LLM ("AI engineering &
-  agents"). (Candidate for its own PII-safe case study in Work.)
+- **Copilot Studio + Azure DevOps agent** — day-job work, not shown on the
+  portfolio.
 - **Clearcast** — Work → Clearcast (Claude API, Zod-validated output, LRU cache,
   daily call cap, 38 tests + CI).
 - **Valora** — Work → Valora ("AI Insight" feature).
-- **AI-assisted delivery** — Chat App and the Inventory Shrink Reduction Form
-  are tagged AI in the Work section (Copilot-assisted build / design).
+- **AI-assisted delivery** — Chat App is tagged AI in the Work section.
