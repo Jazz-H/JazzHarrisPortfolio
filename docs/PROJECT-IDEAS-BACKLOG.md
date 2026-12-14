@@ -17,8 +17,7 @@ image; pulled off the site so the portfolio only shows finished/real work.
   bottle / label design with realistic mockups, and a one-page brand guide.
 - **Stack:** Illustrator, Photoshop, Figma.
 - **Why it's the stronger branding pick:** adds **packaging design** (a distinct,
-  tangible discipline), and a beverage brand reads as on-narrative given the
-  CPG / Coca-Cola background — credible, not a hobby piece.
+  tangible discipline) that the portfolio doesn't cover yet.
 - **Finished case-study copy (ready to paste back into `PROJECTS` once real
   Figma assets replace the placeholder image):**
   - `cat`: "Branding & Design", `kind`: "Branding", `title`: "Craft Beverage Brand & Packaging"

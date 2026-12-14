@@ -141,109 +141,6 @@ const PROJECTS = [
     },
   },
   {
-    cat: "Power Apps & Data",
-    kind: "Data",
-    title: "DSD Support Operations Dashboard",
-    body: "A ServiceNow analytics dashboard for Osapiens, the DSD (direct store delivery) routing app at Coca-Cola Consolidated, where I'm the primary support for Tier 2 incidents. It monitors a redesigned support model: Tier-1 vs Tier-2 routing, knowledge-base deflection, SLA health, and vendor escalations, so the team can see at a glance where work is being resolved and what to fix next. Visuals recreated without internal data for confidentiality.",
-    tags: ["ServiceNow"],
-    confidential: true,
-    diagram: "dsd",
-    image: "/assets/SupportDashTeam.jpg",
-    tall: true,
-    images: [
-      "/assets/SupportDashPersonal.jpg",
-      "/assets/SupportDashTeam.jpg",
-      "/assets/SupportDashService.jpg",
-    ],
-    company: "Coca-Cola Consolidated",
-    role: "IT Business Analyst II",
-    study: {
-      challenge:
-        "The Osapiens routing app was sending 5+ tickets a day straight to Tier 2, with the first-line Service Center Team escalating entry-level issues instead of resolving them, and Tier 2 carrying an overnight on-call rotation. The fix wasn't more people; it was changing where work got resolved.",
-      approach:
-        "I analyzed the escalation pattern to find which issue types Tier 1 could own, and recognized the Service Center Team was missing the permissions inside the Osapiens app they needed to triage and resolve in the first place. I redesigned the support model around that: getting them the right access, writing step-by-step knowledge-base articles (cloud backup, shipment reset, mobile PIN, vendor e-bonding, routing) so they could resolve at first contact, routing after-hours escalations directly to CONA instead of a Tier 2 overnight on-call, and keeping a clear path to the vendor for true exceptions. I ran a training walkthrough and built a ServiceNow dashboard to monitor Tier-1 vs Tier-2 routing, KB deflection, and SLA health.",
-      outcome:
-        "Tier 2 escalations fell from 5+ a day to 2-3 a week, about a 95% reduction, and the after-hours on-call rotation was eliminated: the Service Center Team absorbed first-line resolution and after-hours escalations now route to CONA. Drivers and warehouse users get faster answers at Tier 1, with vendor escalation reserved for genuine exceptions.",
-    },
-  },
-  {
-    cat: "Power Apps & Data",
-    kind: "Data",
-    title: "Activity & Objective Dashboard",
-    body: "A self-service Power BI dashboard, fed by a SharePoint form, that turns everyday BA work into a live view of progress against my 2026 objectives — instead of something pieced together from memory at review time. I designed the data model and multi-page report end to end; the data shown is generic for confidentiality.",
-    tags: ["Power BI", "Power Query", "DAX", "SharePoint"],
-    confidential: true,
-    diagram: "activity",
-    image: "/assets/ActivityCover.jpg",
-    tall: true,
-    images: [
-      "/assets/ActivityOverview.jpg",
-      "/assets/ActivityObjectives.jpg",
-      "/assets/ActivityEffort.jpg",
-      "/assets/ActivityLog.jpg",
-      "/assets/ActivityStatus.jpg",
-    ],
-    company: "Coca-Cola Consolidated",
-    role: "IT Business Analyst II",
-    study: {
-      challenge:
-        "Across multiple projects and a set of annual objectives, I had no single, current view of where my effort was going or how close each objective was. Progress got reconstructed manually at review time, which was slow and always out of date.",
-      approach:
-        "I designed a small data model where every activity maps to a project, an objective, an activity type, and a competency behavior, captured through a SharePoint form for fast logging. On top of it I built a multi-page Power BI report: objective progress against target with on-track and needs-focus banding, an effort matrix of hours by project and activity type, project and behavior mix, delivery status and throughput, and a drill-down activity log back to the source records. I modeled, built, and wired it end to end. The data shown here is generic for confidentiality.",
-      outcome:
-        "A live, self-service view of objective progress that updates as I log work, so I can rebalance effort during the year instead of finding out at review time. It is the same shape of work I do for stakeholders, applied to my own goals: structured data in, a clear decision out.",
-    },
-  },
-  {
-    cat: "Agents",
-    kind: "AI Agent",
-    title: "Copilot Studio DevOps Agent",
-    ai: true,
-    confidential: true,
-    noLink: true,
-    diagram: "agent",
-    image: "/assets/AgentCover.png",
-    tall: true,
-    images: [
-      "/assets/AgentCover.png",
-      "/assets/AgentTeams.png",
-      "/assets/AgentBoard.png",
-    ],
-    tags: ["Copilot Studio", "Azure DevOps", "Microsoft Teams"],
-    body: "A Copilot Studio agent wired to my team's Azure DevOps board. From a plain-language ask in Microsoft Teams it creates and updates epics, features, and user stories, pulls board status and summaries, and drafts requirements, meeting notes, and communications — turning repetitive BA upkeep into a single request. Built and used on the job; shown without internal data for confidentiality.",
-    company: "Coca-Cola Consolidated",
-    role: "IT Business Analyst II",
-    study: {
-      challenge:
-        "A lot of business-analyst work is repetitive by nature: opening and updating epics, features, and user stories in Azure DevOps, pulling board status together for stakeholders, and hand-writing the same shapes of requirements, meeting notes, and updates. It's necessary, but it's administration that eats time better spent on analysis.",
-      approach:
-        "I built an agent in Copilot Studio and connected it to my team's Azure DevOps board through the Azure DevOps connector, so it acts on real work items rather than a copy. From a plain-language request in Teams it creates and updates epics, features, and user stories, pulls back board status and summaries on demand, and drafts requirements, meeting notes, and communications from a short prompt. I designed the topics and grounding so responses reflect the live board, and kept a human in the loop to review before anything is finalized. The board and its data aren't shown here for confidentiality.",
-      outcome:
-        "Routine work-item upkeep and first drafts now start from a sentence in Teams instead of a manual pass through the board and a blank document. It shifts my time from administration toward the analysis the role is actually for, and gives the team a faster, more consistent way to keep the board and its paper trail current.",
-    },
-  },
-  {
-    cat: "Branding & Design",
-    kind: "Branding",
-    title: "Inventory Shrink Reduction Form",
-    noLink: true,
-    ai: true,
-    body: "An app icon and visual identity I designed for a shrink-reporting form I supported as the BA. The form replaced a manual email process for logging excessive inventory shrink, and to make an internal tool feel like a real product and earn field adoption, I created a branded clipboard mark that reads instantly on a phone home screen. It shipped as a complete, production-ready app icon set at every screen density.",
-    tags: ["Copilot", "Photoshop"],
-    image: "/assets/ShrinkLogoCover.jpg",
-    images: ["/assets/ShrinkLogo1.jpg", "/assets/ShrinkLogo2.jpg"],
-    company: "Coca-Cola Consolidated",
-    role: "IT Business Analyst II",
-    study: {
-      challenge:
-        "The excessive-shrink reporting process was a manual email template, which created friction in the field and made the data hard to track or trust. As it was digitized into a SharePoint form and mobile app, it had no identity, and an unbranded internal tool is easy for busy field users to overlook.",
-      approach:
-        "I designed an app icon and visual identity for the form: a clipboard mark carrying the report's checklist motif in the company brand red, built to stay legible from a full-size home-screen icon down to the smallest density. I delivered it as a complete, production-ready icon set, from 48 up to 192 px, so it could ship cleanly to every device.",
-      outcome:
-        "The form launched with a clear, recognizable identity and was pushed to all field devices, so users could find and trust it from day one. The branding turned an internal form into something that looked and felt like a real product, supporting fast adoption across sales and service.",
-    },
-  },
-  {
     cat: "Branding & Design",
     kind: "UI/UX",
     title: "LOFT Living — UX Redesign",
@@ -294,24 +191,17 @@ const FILTERS = [
   ...(PROJECTS.some((p) => p.ai) ? ["AI"] : []),
   ...CAT_ORDER.filter((c) => PROJECTS.some((p) => p.cat === c)),
 ];
-// Curated default ("All") order — leads with the strongest business-analysis
-// work (quantified process fixes, BA leadership) since that's the primary
-// positioning, then the flagship product/dev work, then freelance and
-// design pieces. LOFT Living is a "Coming soon" placeholder but slots right
-// after the finished BA work since it's thematically the strongest BA-
-// methodology fit once real assets land — see docs/LOFT-LIVING-PLAN.md. Category
+// Curated default ("All") order — leads with LOFT Living, the strongest
+// BA-methodology piece (see docs/LOFT-LIVING-PLAN.md), then the flagship
+// product/dev work, then freelance pieces. Category
 // filters re-slice this same list, so each category still reads
 // strongest-first. Unlisted projects fall to the end.
 const WORK_ORDER = [
-  "DSD Support Operations Dashboard",
-  "Copilot Studio DevOps Agent",
-  "Activity & Objective Dashboard",
   "LOFT Living — UX Redesign",
   "Clearcast",
   "Alamance Community Foundation",
   "Chat App",
   "Electric Supplies Online",
-  "Inventory Shrink Reduction Form",
 ];
 const ORDERED_PROJECTS = [...PROJECTS].sort(
   (a, b) =>
@@ -351,7 +241,7 @@ const SERVICES = [
   {
     Icon: FiCpu,
     title: "AI engineering & agents",
-    body: "Building with AI on both ends: LLM-powered product features and low-code agents. I shipped Clearcast on the Claude API with schema-validated outputs and cost controls, and built a Copilot Studio agent wired to our Azure DevOps board that creates and updates epics, features, and user stories, pulls board summaries, and drafts requirements, notes, and communications.",
+    body: "Building with AI on both ends: LLM-powered product features and low-code agents. I shipped Clearcast on the Claude API with schema-validated outputs and cost controls, turning raw forecasts into structured, plain-English recommendations.",
   },
 ];
 const NAV = [
@@ -386,39 +276,6 @@ const CAT_GRADIENT = {
 // Result highlights per project (qualitative stat-style — swap in real
 // numbers like donations raised, users, traffic, or time saved any time).
 const METRICS = {
-  "DSD Support Operations Dashboard": [
-    { value: "~95% fewer", label: "Tier 2 escalations: 5+/day to 2-3/week" },
-    { value: "On-call ended", label: "After-hours absorbed by Tier 1 (SCT)" },
-    {
-      value: "73% KB deflection",
-      label: "New articles let first-line self-serve",
-    },
-  ],
-  "Activity & Objective Dashboard": [
-    {
-      value: "Live progress",
-      label: "Objective tracking that updates as work is logged",
-    },
-    {
-      value: "End-to-end",
-      label: "SharePoint form to Power BI, modeled and built solo",
-    },
-    {
-      value: "Objective-aligned",
-      label: "Every activity maps to a 2026 objective",
-    },
-  ],
-  "Inventory Shrink Reduction Form": [
-    {
-      value: "Day one",
-      label: "Launched with a ready identity, pushed to all field devices",
-    },
-    { value: "5 densities", label: "Production app icon set, 48 to 192 px" },
-    {
-      value: "Email to app",
-      label: "A manual template reimagined as a branded mobile form",
-    },
-  ],
   "Alamance Community Foundation": [
     { value: "$27M+", label: "Assets the foundation stewards" },
     { value: "$1.9M / yr", label: "Granted to 30+ local nonprofits" },
@@ -462,7 +319,7 @@ const METRICS = {
   ],
 };
 // Headline KPI band shown in the about section — career-level highlights spanning
-// the full journey (Encompass, Canidium, Central Piedmont, Coca-Cola + freelance),
+// the full journey (software engineering, business analysis + freelance),
 // drawn from the résumé and portfolio, not just the work grid.
 const IMPACT = [
   {
@@ -477,11 +334,6 @@ const IMPACT = [
     value: "$27M+",
     label:
       "In assets at a foundation whose site I built — ~$1.9M granted yearly to 30+ nonprofits",
-  },
-  {
-    value: "~95%",
-    label:
-      "Fewer tickets on Coca-Cola's Osapiens app after I assisted on changing its triage model — ending the team's after-hours on-call",
   },
 ];
 
@@ -1086,236 +938,6 @@ function Gallery({ images, title, gradient, status, fallbackWord, tall }) {
   );
 }
 
-// PII-safe visual proof for confidential internal tools: process/data-model
-// flows that show the thinking and outcome without exposing any real data.
-const DIAGRAM_CAPTION = {
-  dsd: "The redesigned support model — before & after",
-  activity: "The data model — from form to report",
-  agent: "How the agent works — from a Teams ask to a saved work item",
-};
-function Diagram({ kind }) {
-  if (kind === "dsd") {
-    return (
-      <div
-        className="dp-diagram"
-        role="img"
-        aria-label="Support routing before and after the redesign. The chain runs Field users, Service Center Team (Tier 1), Tier 2 (DSD Team), Vendor. After granting the Service Center Team the Osapiens access they were missing and adding knowledge-base articles, first-line resolution moved to them, so far fewer tickets reach Tier 2; after-hours escalations route to CONA and the Tier 2 on-call ended."
-      >
-        <div className="dp-dgm-lane">
-          <span className="dp-dgm-lane-l dp-dgm-before">Before</span>
-          <div className="dp-dgm-flow">
-            <span className="dp-dgm-node">
-              Field users<small>Drivers &amp; warehouse</small>
-            </span>
-            <span className="dp-dgm-arrow" aria-hidden="true">
-              <FiArrowRight />
-            </span>
-            <span className="dp-dgm-node">Service Center Team</span>
-            <span className="dp-dgm-arrow" aria-hidden="true">
-              <FiArrowRight />
-            </span>
-            <span className="dp-dgm-node dp-dgm-bad">Tier 2 (DSD Team)</span>
-            <span className="dp-dgm-arrow" aria-hidden="true">
-              <FiArrowRight />
-            </span>
-            <span className="dp-dgm-node">
-              Vendor<small>True bugs — backend &amp; code</small>
-            </span>
-          </div>
-          <span className="dp-dgm-tag dp-dgm-tag-bad">
-            5+ tickets/day · overnight on-call
-          </span>
-        </div>
-        <div className="dp-dgm-lane">
-          <span className="dp-dgm-lane-l dp-dgm-after">After</span>
-          <div className="dp-dgm-flow">
-            <span className="dp-dgm-node">
-              Field users<small>Drivers &amp; warehouse</small>
-            </span>
-            <span className="dp-dgm-arrow" aria-hidden="true">
-              <FiArrowRight />
-            </span>
-            <span className="dp-dgm-node dp-dgm-good">Service Center Team</span>
-            <span className="dp-dgm-arrow" aria-hidden="true">
-              <FiArrowRight />
-            </span>
-            <span className="dp-dgm-node">Tier 2 (DSD Team)</span>
-            <span className="dp-dgm-arrow" aria-hidden="true">
-              <FiArrowRight />
-            </span>
-            <span className="dp-dgm-node">
-              Vendor<small>True bugs — backend &amp; code</small>
-            </span>
-          </div>
-          <span className="dp-dgm-tag dp-dgm-tag-good">
-            2–3 tickets/week · no on-call
-          </span>
-          <span className="dp-dgm-note">
-            After hours, the Service Center Team escalates directly to CONA —
-            not a Tier 2 on-call.
-          </span>
-        </div>
-      </div>
-    );
-  }
-  if (kind === "activity") {
-    const DIMS = [
-      { name: "Project", pk: "ProjectID", fields: "Name · Status" },
-      { name: "Objective", pk: "ObjectiveID", fields: "Name · 2026 target" },
-      {
-        name: "Activity Type",
-        pk: "ActivityTypeID",
-        fields: "Name · Category",
-      },
-      { name: "Competency", pk: "BehaviorID", fields: "Behavior · Competency" },
-    ];
-    const PAGES = [
-      "Objective progress",
-      "Effort matrix",
-      "Project & behavior mix",
-      "Delivery status",
-      "Activity log",
-    ];
-    return (
-      <div
-        className="dp-diagram dp-diagram-activity"
-        role="img"
-        aria-label="Data model for the activity dashboard. A SharePoint form feeds an Activity fact table — one row per logged activity with hours, date and status — joined by key to four dimensions: Project, Objective, Activity Type and Competency Behavior. The model is surfaced as five Power BI report pages."
-      >
-        <div className="dp-schema-stage">
-          <span className="dp-schema-tag">Capture</span>
-          <span className="dp-dgm-node dp-schema-src">
-            SharePoint form<small>30-second entry</small>
-          </span>
-        </div>
-        <span className="dp-schema-arrow" aria-hidden="true">
-          <FiArrowDown />
-        </span>
-        <div className="dp-schema-stage">
-          <span className="dp-schema-tag">Model · star schema</span>
-          <div className="dp-schema-dims">
-            {DIMS.map((d) => (
-              <div className="dp-schema-dim" key={d.name}>
-                <span className="dp-schema-h">{d.name}</span>
-                <span className="dp-schema-pk">{d.pk}</span>
-                <span className="dp-schema-f">{d.fields}</span>
-              </div>
-            ))}
-          </div>
-          <span className="dp-schema-join">
-            <FiArrowDown aria-hidden="true" /> joined on keys
-          </span>
-          <div className="dp-schema-fact">
-            <span className="dp-schema-h">
-              Activity <small>fact · one row per logged activity</small>
-            </span>
-            <div className="dp-schema-cols">
-              {DIMS.map((d) => (
-                <span className="dp-schema-fk" key={d.pk}>
-                  {d.pk}
-                </span>
-              ))}
-            </div>
-            <div className="dp-schema-cols">
-              <span className="dp-schema-m">Hours</span>
-              <span className="dp-schema-m">Date</span>
-              <span className="dp-schema-m">Status</span>
-            </div>
-          </div>
-        </div>
-        <span className="dp-schema-arrow" aria-hidden="true">
-          <FiArrowDown />
-        </span>
-        <div className="dp-schema-stage">
-          <span className="dp-schema-tag">Report · 5 Power BI pages</span>
-          <div className="dp-dgm-pages">
-            {PAGES.map((pg) => (
-              <span className="dp-dgm-page" key={pg}>
-                {pg}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-    );
-  }
-  if (kind === "agent") {
-    const CAPS = [
-      {
-        h: "Work items",
-        f: "Create & update epics, features, and user stories",
-        eg: "New user story, with acceptance criteria",
-      },
-      {
-        h: "Reports",
-        f: "Board status & summaries, on demand",
-        eg: "“What's still open this sprint?”",
-      },
-      {
-        h: "Drafts",
-        f: "Requirements, meeting notes, and comms",
-        eg: "A stakeholder status update",
-      },
-    ];
-    return (
-      <div
-        className="dp-diagram dp-diagram-activity dp-diagram-agent"
-        role="img"
-        aria-label="How the Copilot Studio agent works, in four steps. 1: I send a plain-language request in Microsoft Teams, for example asking it to create a user story for resetting a driver's app PIN. 2: the Copilot Studio agent interprets the request and reads or writes the live board through the Azure DevOps connector. 3: it does one of three jobs — create or update work items, pull board status and summaries, or draft requirements, notes and communications. 4: nothing is written to Azure DevOps until I review and confirm the draft."
-      >
-        <div className="dp-schema-stage">
-          <span className="dp-schema-tag">1 · Ask in Teams</span>
-          <span className="dp-agent-bubble">
-            &ldquo;Create a user story for resetting a driver&rsquo;s app PIN
-            from the login screen — under the Driver Sign-in feature.&rdquo;
-          </span>
-        </div>
-        <span className="dp-schema-arrow" aria-hidden="true">
-          <FiArrowDown />
-        </span>
-        <div className="dp-schema-stage">
-          <span className="dp-schema-tag">2 · Copilot Studio agent</span>
-          <span className="dp-dgm-node dp-dgm-good">
-            Interprets the request &middot; grounded on the live board
-            <small>
-              Reads &amp; writes work items through the Azure DevOps connector
-            </small>
-          </span>
-        </div>
-        <span className="dp-schema-arrow" aria-hidden="true">
-          <FiArrowDown />
-        </span>
-        <div className="dp-schema-stage">
-          <span className="dp-schema-tag">3 · One of three jobs</span>
-          <div className="dp-schema-dims">
-            {CAPS.map((c) => (
-              <div className="dp-schema-dim" key={c.h}>
-                <span className="dp-schema-h">{c.h}</span>
-                <span className="dp-schema-f">{c.f}</span>
-                <span className="dp-agent-eg">{c.eg}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-        <span className="dp-schema-arrow" aria-hidden="true">
-          <FiArrowDown />
-        </span>
-        <div className="dp-schema-stage">
-          <span className="dp-schema-tag">4 · I confirm, then it saves</span>
-          <span className="dp-dgm-node">
-            Human in the loop
-            <small>
-              Nothing is written to Azure DevOps until I review and approve the
-              draft
-            </small>
-          </span>
-        </div>
-      </div>
-    );
-  }
-  return null;
-}
-
 function Detail({ p, onBack, filter = "All" }) {
   const studyRef = useReveal([p && p.title]);
   if (!p) return null;
@@ -1394,12 +1016,7 @@ function Detail({ p, onBack, filter = "All" }) {
               <FiGithub aria-hidden="true" /> View code
             </a>
           )}
-          {p.confidential && (
-            <span className="dp-detail-confidential">
-              <FiLock aria-hidden="true" /> Confidential internal tool
-            </span>
-          )}
-          {!p.live && !p.code && !p.noLink && !p.confidential && (
+          {!p.live && !p.code && !p.noLink && (
             <span className="dp-detail-soon">Link coming soon</span>
           )}
         </div>
@@ -1414,15 +1031,6 @@ function Detail({ p, onBack, filter = "All" }) {
             <span className="dp-study-l">Approach</span>
             <p className="dp-study-p">{p.study.approach}</p>
           </div>
-          {/* The diagram visualizes the approach — placed right after it, before the outcome. */}
-          {p.diagram && (
-            <figure className="dp-study-figure dp-reveal">
-              <figcaption className="dp-study-figcap">
-                {DIAGRAM_CAPTION[p.diagram]}
-              </figcaption>
-              <Diagram kind={p.diagram} />
-            </figure>
-          )}
           <div className="dp-study-row">
             <span className="dp-study-l">Outcome</span>
             <p className="dp-study-p">{p.study.outcome}</p>
@@ -1481,9 +1089,7 @@ function About({ go }) {
                   <FiBriefcase aria-hidden="true" />
                   <div>
                     <span className="dp-fact-l">By day</span>
-                    <span className="dp-fact-v">
-                      Data Solutions Lead II · Coca-Cola Consolidated
-                    </span>
+                    <span className="dp-fact-v">Data Solutions Lead II</span>
                   </div>
                 </div>
                 <div className="dp-fact">
@@ -1588,12 +1194,12 @@ function About({ go }) {
               create real value.
             </p>
             <p className="dp-p">
-              Today I'm a Data Solutions Lead II at Coca-Cola Consolidated, on
-              the Data Products &amp; Analytics team, where I take the
-              business's most ambiguous problems and turn them into structured
-              solutions — defining the KPIs and decision frameworks, aligning
-              stakeholders, and leading the work from framing through delivery
-              with data, AI, and automation. Outside of work, through{" "}
+              Today I'm a Data Solutions Lead II on a Data Products &amp;
+              Analytics team, where I take the business's most ambiguous
+              problems and turn them into structured solutions — defining the
+              KPIs and decision frameworks, aligning stakeholders, and leading
+              the work from framing through delivery with data, AI, and
+              automation. Outside of work, through{" "}
               <a
                 className="dp-link"
                 href="https://jazzharrisstudio.com"
@@ -2206,7 +1812,7 @@ const CSS = `
 .dp-filter.is-active{background:#1b6ccd;color:#f3f7ff;border-color:#1b6ccd;font-weight:500}
 
 /* impact band — headline KPI stats (lives in the about section) */
-.dp-impact{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line-2);border-radius:16px;overflow:hidden}
+.dp-impact{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line-2);border-radius:16px;overflow:hidden}
 .dp-impact-stat{background:var(--card);padding:17px 18px;display:flex;flex-direction:column;justify-content:flex-start}
 .dp-impact-v{font-family:var(--font-display),'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(21px,2.3vw,29px);letter-spacing:-.02em;line-height:1.04;color:var(--ember)}
 .dp-impact-l{color:var(--muted);font-size:11.5px;line-height:1.45;margin-top:8px}
@@ -2285,60 +1891,7 @@ const CSS = `
 .dp-detail-stack .dp-meta-l{margin-bottom:0}
 .dp-detail-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .dp-detail-soon{font-family:var(--font-mono),'JetBrains Mono',monospace;font-size:12.5px;color:var(--faint)}
-.dp-detail-confidential{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono),'JetBrains Mono',monospace;font-size:12px;color:var(--amber);border:1px solid rgba(30,120,228,.35);background:rgba(30,120,228,.08);border-radius:999px;padding:7px 13px}
-.dp-detail-confidential svg{font-size:13px;flex:none}
 .dp-detail-note{font-family:var(--font-mono),'JetBrains Mono',monospace;font-size:12.5px;color:var(--faint);border:1px dashed var(--line-2);border-radius:10px;padding:14px 16px}
-
-/* confidential-project diagrams — PII-safe process / data-model flows */
-.dp-diagram{border:1px solid var(--line-2);background:var(--card);border-radius:20px;padding:22px;margin:18px 0 24px}
-.dp-dgm-lane{display:flex;flex-direction:column;gap:12px}
-.dp-dgm-lane + .dp-dgm-lane{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
-.dp-dgm-lane-l{font-family:var(--font-mono),'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-.dp-dgm-before{color:var(--faint)}
-.dp-dgm-after{color:var(--ember)}
-.dp-dgm-flow{display:flex;align-items:stretch;gap:8px}
-.dp-dgm-node{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3px;background:var(--card-2);border:1px solid var(--line-2);border-radius:12px;padding:12px 14px;font-size:13.5px;font-weight:500;color:var(--ink)}
-.dp-dgm-node small{font-weight:400;font-size:11.5px;color:var(--muted)}
-.dp-dgm-good{border-color:rgba(30,120,228,.55);background:rgba(30,120,228,.08)}
-.dp-dgm-bad{border-style:dashed;opacity:.85}
-.dp-dgm-arrow{display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:16px;flex:none}
-.dp-dgm-tag{align-self:flex-start;font-family:var(--font-mono),'JetBrains Mono',monospace;font-size:11.5px;border-radius:999px;padding:5px 12px}
-.dp-dgm-tag-bad{color:var(--muted);border:1px solid var(--line-2)}
-.dp-dgm-tag-good{color:var(--amber);background:rgba(30,120,228,.12);border:1px solid rgba(30,120,228,.4)}
-.dp-dgm-note{font-size:12px;line-height:1.45;color:var(--muted)}
-/* activity data model — SharePoint form -> star schema -> Power BI pages (vertical) */
-.dp-diagram-activity{display:flex;flex-direction:column;gap:12px}
-.dp-schema-stage{display:flex;flex-direction:column;gap:10px}
-.dp-schema-tag{font-family:var(--font-mono),'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
-.dp-schema-arrow{display:flex;justify-content:center;color:var(--faint);font-size:18px}
-.dp-schema-src{max-width:280px}
-.dp-schema-dims{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.dp-schema-dim{display:flex;flex-direction:column;gap:4px;background:var(--card-2);border:1px solid var(--line-2);border-radius:10px;padding:11px 12px}
-.dp-schema-h{font-family:var(--font-display),'Bricolage Grotesque',sans-serif;font-weight:600;font-size:13.5px;color:var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;line-height:1.2}
-.dp-schema-h small{font-family:var(--font-inter),'Inter',sans-serif;font-weight:400;font-size:11px;color:var(--muted)}
-.dp-schema-pk{font-family:var(--font-mono),'JetBrains Mono',monospace;font-size:11px;color:var(--amber)}
-.dp-schema-pk::before{content:"\\25C8";color:var(--ember);margin-right:5px}
-.dp-schema-f{font-size:11.5px;color:var(--muted);line-height:1.4}
-.dp-agent-bubble{align-self:flex-start;max-width:min(560px,92%);background:rgba(30,120,228,.12);border:1px solid rgba(30,120,228,.35);border-radius:14px 14px 14px 4px;padding:12px 16px;color:var(--ink);font-size:14px;line-height:1.5}
-.dp-agent-eg{font-family:var(--font-mono),'JetBrains Mono',monospace;font-size:10px;letter-spacing:.02em;color:var(--faint);line-height:1.4;margin-top:4px}
-.dp-diagram-agent .dp-schema-dim{gap:6px}
-.dp-schema-join{display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--font-mono),'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
-.dp-schema-fact{background:rgba(30,120,228,.1);border:1px solid rgba(30,120,228,.5);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
-.dp-schema-cols{display:flex;flex-wrap:wrap;gap:6px}
-.dp-schema-fk,.dp-schema-m{font-family:var(--font-mono),'JetBrains Mono',monospace;font-size:11px;border-radius:6px;padding:4px 9px}
-.dp-schema-fk{color:var(--amber);background:rgba(30,120,228,.14);border:1px solid rgba(30,120,228,.3)}
-.dp-schema-m{color:var(--muted);background:var(--card-2);border:1px solid var(--line-2)}
-.dp-dgm-pages{display:flex;flex-wrap:wrap;gap:6px}
-.dp-dgm-page{background:var(--card-2);border:1px solid var(--line-2);border-left:3px solid rgba(30,120,228,.6);border-radius:9px;padding:9px 12px;font-size:12.5px;color:var(--ink)}
-/* diagram placed inside the case study (after Approach), as a labeled figure */
-.dp-study-figure{margin:0}
-.dp-study-figcap{display:block;font-family:var(--font-mono),'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ember);margin-bottom:14px}
-.dp-study-figure .dp-diagram{margin:0}
-@media (max-width:680px){
-  .dp-dgm-flow{flex-direction:column}
-  .dp-dgm-flow .dp-dgm-arrow{transform:rotate(90deg);align-self:center}
-  .dp-schema-dims{grid-template-columns:1fr 1fr}
-}
 .dp-study{display:flex;flex-direction:column;gap:18px;border-top:1px solid var(--line);padding-top:24px}
 .dp-study-row{display:grid;grid-template-columns:118px 1fr;gap:18px;align-items:start}
 .dp-study-l{font-family:var(--font-mono),'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ember);padding-top:3px}
@@ -2534,6 +2087,7 @@ const CSS = `
   .dp-filters::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:999px}
   .dp-filter{flex:0 0 auto;white-space:nowrap}
   .dp-impact{grid-template-columns:1fr 1fr}
+  .dp-impact-stat:last-child:nth-child(odd){grid-column:1 / -1}
   .dp-grid{grid-template-columns:1fr 1fr}
   .dp-poster{position:static;height:auto;flex-direction:column;gap:20px;padding:26px 22px}
   .dp-glow{display:none}
